@@ -169,8 +169,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .breadcrumbs a:hover { color: #06c; }
 .detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 70px; }
 .detail-heading .project-kicker { display: flex; flex-wrap: wrap; gap: 20px; color: #6e6e73; font-size: 14px; margin-bottom: 12px; }
-.detail-heading h1 { font-size: 64px; letter-spacing: -.05em; margin-bottom: 15px; }
-.detail-heading h2 { font-size: 28px; font-weight: 500; color: #515154; }
+.detail-heading h1 { font-size: 64px; letter-spacing: -.05em; }
+.detail-subtitle { display: block; margin-top: 15px; font-size: 28px; font-weight: 500; letter-spacing: -.025em; color: #515154; }
 .detail-heading .project-keywords { margin-top: 22px; }
 .detail-metric { min-width: 200px; padding-left: 35px; border-left: 1px solid #e5e5e7; }
 .detail-metric strong { font-size: 45px; color: #1d1d1f; font-weight: 500; line-height: 1.3; letter-spacing: -.05em; }
@@ -219,7 +219,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .contact-actions { min-width: 290px; }
   .email-link { font-size: 18px; gap: 15px; }
   .detail-heading h1 { font-size: 54px; }
-  .detail-heading h2 { font-size: 25px; }
+  .detail-subtitle { font-size: 25px; }
   .detail-metric { min-width: 150px; }
   .detail-metric strong { font-size: 34px; }
   .detail-two-col { grid-template-columns: 160px 1fr; gap: 30px; }
@@ -275,7 +275,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .breadcrumbs { font-size: 12px; margin-bottom: 33px; }
   .detail-heading { display: block; }
   .detail-heading h1 { font-size: 48px; overflow-wrap: anywhere; }
-  .detail-heading h2 { font-size: 23px; }
+  .detail-subtitle { font-size: 23px; }
   .detail-heading .project-kicker { gap: 14px; }
   .detail-metric { display: flex; gap: 20px; align-items: center; min-width: 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid #e5e5e7; margin-top: 30px; }
   .detail-metric strong { font-size: 34px; }

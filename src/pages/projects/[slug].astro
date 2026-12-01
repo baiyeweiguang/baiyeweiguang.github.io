@@ -18,7 +18,7 @@ const isFlow = project.slug === 'flowdiva';
 const isEdit = project.slug === 'ekfedit';
 ---
 
-<Layout title={`${project.name} · ${project.subtitle} | 邹承甫`} description={project.description}>
+<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description}>
   <main id="main">
     <header class="detail-hero">
       <div class="container">
@@ -33,8 +33,10 @@ const isEdit = project.slug === 'ekfedit';
               {isFlow && <span>CVPR 2027 在投 · 第一作者</span>}
               {isEdit && <span>第一作者 · 已录用</span>}
             </div>
-            <h1>{project.name}<span class="name-dot" aria-hidden="true">.</span></h1>
-            <h2>{project.subtitle}</h2>
+            <h1>
+              {project.name}<span class="name-dot">:</span>{' '}
+              <span class="detail-subtitle">{project.subtitle}</span>
+            </h1>
             <div class="button-row">
               {project.demoLabel && (
                 <a class="button button-primary" href="#project-demo">
