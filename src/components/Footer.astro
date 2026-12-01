@@ -1,0 +1,12 @@
+---
+import {siteConfig} from '../config';
+import { sitePath } from '../sitePath';
+import Icon from './Icon.astro';
+---
+<footer id="contact" class="contact-section">
+ <div class="container contact-inner">
+  <div><h2>联系我</h2><p class="contact-note">关注算法工程、生成模型与 Agent 开发机会。</p></div>
+  <div class="contact-actions"><a class="email-link" href={`mailto:${siteConfig.social.email}`}>{siteConfig.social.email}<Icon name="mail" size={23}/></a><div class="button-row"><a class="button button-light" href={sitePath(siteConfig.resume)} target="_blank" rel="noopener"><Icon name="download" size={18}/>查看简历</a><a class="button button-ghost-light" href={siteConfig.social.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18}/>GitHub</a></div></div>
+ </div>
+ <div class="container footer-bottom"><span>© 2026 邹承甫</span><span>基于 <a href="https://github.com/RyanFitzgerald/devportfolio" target="_blank" rel="noopener noreferrer">DevPortfolio</a> · 使用 Astro 构建</span><a href="#" class="back-top">回到顶部</a></div>
+</footer>

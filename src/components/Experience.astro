@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../config';
+import { sitePath } from '../sitePath';
+import PortfolioSection from './PortfolioSection.astro';
+---
+
+<PortfolioSection id="experience" title="实习经历">
+  <ul class="record-list">
+    {siteConfig.experience.map(experience => (
+      <li class="record institution-record">
+        <img class="institution-logo" src={sitePath(experience.logo)} alt="" width="44" height="44" decoding="async" />
+        <div>
+          <div class="record-heading">
+            <h3>{experience.company}</h3>
+            <span class="record-date">{experience.dateRange}</span>
+          </div>
+          <p class="record-role">{experience.title}</p>
+          <p class="record-description">{experience.description}</p>
+          <ul class="experience-bullets">
+            {experience.bullets.map(bullet => (
+              <li><strong>{bullet.title}</strong> {bullet.text}</li>
+            ))}
+          </ul>
+          <p class="experience-result">{experience.label}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</PortfolioSection>

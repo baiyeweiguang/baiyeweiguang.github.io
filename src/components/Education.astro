@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '../config';
+import { sitePath } from '../sitePath';
+import PortfolioSection from './PortfolioSection.astro';
+---
+
+<PortfolioSection id="education" title="教育背景">
+  <ul class="record-list">
+    {siteConfig.education.map(education => (
+      <li class="record institution-record">
+        <img class="institution-logo" src={sitePath(education.logo)} alt="" width="44" height="44" decoding="async" />
+        <div>
+          <div class="record-heading">
+            <h3>{education.school}</h3>
+            <span class="record-date">{education.dateRange}</span>
+          </div>
+          <p class="record-role">
+            {education.degree}
+            {education.note && <span class="record-note">{education.note}</span>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</PortfolioSection>

@@ -1,0 +1,37 @@
+---
+import { siteConfig } from '../config';
+import PortfolioSection from './PortfolioSection.astro';
+
+const { awards, patent, englishTests } = siteConfig;
+---
+
+<PortfolioSection id="honors" title="荣誉与资质">
+  <section class="honor-group" aria-labelledby="awards-heading">
+    <h3 id="awards-heading">竞赛获奖</h3>
+    <ul class="honor-list">
+      {awards.map(award => (
+        <li>
+          <div class="record-heading">
+            <strong>{award.title}</strong>
+            <span class="record-date">{award.date}</span>
+          </div>
+          <p class="record-role">{award.description} · {award.result}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="honor-group" aria-labelledby="patent-heading">
+    <h3 id="patent-heading">发明专利</h3>
+    <div class="record-heading">
+      <strong>{patent.title}</strong>
+      <span class="record-date">{patent.date}</span>
+    </div>
+    <p class="record-role">{patent.description} · {patent.number}</p>
+  </section>
+  <section class="honor-group" aria-labelledby="english-heading">
+    <h3 id="english-heading">英语能力</h3>
+    <ul class="english-scores">
+      {englishTests.map(test => <li>{test.label}<strong>{test.score} 分</strong></li>)}
+    </ul>
+  </section>
+</PortfolioSection>

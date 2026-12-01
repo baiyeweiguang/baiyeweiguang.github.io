@@ -1,0 +1,28 @@
+---
+import { sitePath } from '../sitePath';
+const {id='main-compare'} = Astro.props;
+---
+<div class="compare-widget" data-compare>
+ <div class="compare-image" style="--position:50%">
+  <img class="compare-after" src={sitePath('/media/owl-edited.webp')} alt="编辑后的玻璃猫头鹰雕塑" width="512" height="512" loading="lazy"/>
+  <img class="compare-before" src={sitePath('/media/owl-source.webp')} alt="编辑前的猫头鹰" width="512" height="512" loading="lazy"/>
+  <span class="compare-label before-label">原始图像</span><span class="compare-label after-label">EKFEdit-RF</span><span class="compare-line" aria-hidden="true"><span>‹ ›</span></span>
+  <input type="range" min="0" max="100" value="50" aria-label="拖动查看编辑前后对比" class="compare-slider" id={id}/>
+ </div>
+ <div class="compare-controls"><label for={`${id}-sample`}>编辑示例</label><select id={`${id}-sample`} aria-label="选择编辑示例"><option value="owl">猫头鹰 · 玻璃雕塑</option><option value="bird">鹦鹉 · 灰色鸽子</option><option value="cake">圆形蛋糕 · 方形蛋糕</option></select><span>拖动分隔线对比</span></div>
+ <p class="figure-note">结果来自 EKFEdit 论文 · 预计算样例展示</p>
+</div>
+<script>
+ import { sitePath } from '../sitePath';
+ const descriptions:Record<string,[string,string]>={owl:['草地上的猫头鹰','编辑后的玻璃猫头鹰雕塑'],bird:['树枝上的彩色鹦鹉','编辑后的灰色鸽子'],cake:['圆形蛋糕','编辑后的方形蛋糕']};
+ document.querySelectorAll<HTMLElement>('[data-compare]').forEach(widget=>{
+  const range=widget.querySelector<HTMLInputElement>('input')!;
+  const panel=widget.querySelector<HTMLElement>('.compare-image')!;
+  range.addEventListener('input',()=>panel.style.setProperty('--position',`${range.value}%`));
+  widget.querySelector('select')?.addEventListener('change',e=>{
+   const sample=(e.target as HTMLSelectElement).value;
+   const before=widget.querySelector<HTMLImageElement>('.compare-before')!;const after=widget.querySelector<HTMLImageElement>('.compare-after')!;
+   before.src=sitePath(`/media/${sample}-source.webp`);after.src=sitePath(`/media/${sample}-edited.webp`);before.alt=descriptions[sample][0];after.alt=descriptions[sample][1];
+  });
+ });
+</script>

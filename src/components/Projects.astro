@@ -1,0 +1,47 @@
+---
+import { siteConfig } from '../config';
+import { sitePath } from '../sitePath';
+import Icon from './Icon.astro';
+import PortfolioSection from './PortfolioSection.astro';
+---
+
+<PortfolioSection id="projects" title="项目">
+  <ul class="project-list">
+    {siteConfig.projects.map(project => {
+      const path = sitePath(`/projects/${project.slug}/`);
+      return (
+        <li class:list={['project-entry', { 'project-entry-text': !project.image }]}>
+          {project.image && (
+            <a class="project-thumbnail" href={path} aria-label={`查看 ${project.name} 项目`}>
+              <img src={sitePath(project.image)} alt={project.imageAlt} loading="lazy" decoding="async" />
+            </a>
+          )}
+          <div class="project-entry-content">
+            <div class="record-heading">
+              <h3><a href={path}>{project.name}</a></h3>
+              <span class="record-date">{project.date}</span>
+            </div>
+            <ul class="project-keywords" aria-label="技术方向">
+              {project.keywords.map(keyword => <li>{keyword}</li>)}
+            </ul>
+            <p class="record-description">{project.description}</p>
+            <p class="project-result">
+              <strong>{project.metric}</strong> {project.metricLabel}
+            </p>
+            <div class="entry-links">
+              <a href={path}>项目详情</a>
+              {project.demoLabel && (
+                <a href={`${path}#project-demo`}><Icon name="play" size={15} />{project.demoLabel}</a>
+              )}
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" size={16} />{project.referenceCode ? '参考代码（非完整项目）' : '代码'}
+                </a>
+              )}
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</PortfolioSection>

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import PortfolioSection from './PortfolioSection.astro';
+import { sitePath } from '../sitePath';
+
+const bibtex = `@inproceedings{zou2026ekfedit,
+  title={EKFEdit: Extended Kalman Filter for Training-Free Flow-Based Image Editing},
+  author={Zou, Chengfu and Li, Yaochen and Han, Yi and Zhou, Wenlong and Shu, Jia},
+  booktitle={Proceedings of the 35th International Joint Conference on Artificial Intelligence},
+  year={2026}
+}`;
+---
+
+<PortfolioSection id="publications" title="论文">
+  <ul class="record-list publication-list">
+    <li class="record">
+      <p class="paper-venue">IJCAI 2026 · 第一作者 · 已录用</p>
+      <h3><a href={sitePath('/projects/ekfedit/')}>EKFEdit: Extended Kalman Filter for Training-Free Flow-Based Image Editing</a></h3>
+      <p class="record-role"><strong>Chengfu Zou</strong>, Yaochen Li, Yi Han, Wenlong Zhou, Jia Shu</p>
+      <p class="record-description">将图像编辑建模为非线性状态估计，以扩展卡尔曼滤波动态融合编辑轨迹。</p>
+      <div class="entry-links">
+        <a href={sitePath('/papers/EKFEdit-IJCAI2026.pdf')} target="_blank" rel="noopener"><Icon name="file" size={16} />PDF</a>
+        <a href="https://github.com/baiyeweiguang/EKFEdit" target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} />代码</a>
+        <button id="copy-bibtex" type="button"><Icon name="copy" size={16} />复制 BibTeX</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <details class="citation-fallback" id="citation-fallback">
+        <summary>查看引用信息</summary>
+        <pre id="citation-text">{bibtex}</pre>
+      </details>
+    </li>
+    <li class="record">
+      <p class="paper-venue paper-pending">CVPR 2027 在投 · 第一作者</p>
+      <h3><a href={sitePath('/projects/flowdiva/')}>FlowDIVA: Advancing the Reward–Diversity Frontier in Flow Reinforcement Learning</a></h3>
+      <p class="record-description">保留无条件先验，引入样本级多样性优势，支持推理期的质量与多样性调控。</p>
+      <div class="entry-links"><a href={sitePath('/projects/flowdiva/')}>研究详情</a></div>
+    </li>
+  </ul>
+</PortfolioSection>
+
+<script>
+  document.querySelector('#copy-bibtex')?.addEventListener('click', async () => {
+    const citation = document.querySelector('#citation-text')?.textContent ?? '';
+    const status = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(citation);
+      if (status) status.textContent = '引用已复制';
+    } catch {
+      const fallback = document.querySelector<HTMLDetailsElement>('#citation-fallback');
+      if (fallback) fallback.open = true;
+      if (status) status.textContent = '可从下方选中并复制引用';
+    }
+  });
+</script>
