@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import Compare from '../../components/Compare.astro';
+import FlowDivaFigures from '../../components/FlowDivaFigures.astro';
 import { siteConfig } from '../../config';
 import { projectDetails } from '../../projectDetails';
 import { sitePath } from '../../sitePath';
@@ -125,15 +126,7 @@ const isEdit = project.slug === 'ekfedit';
         </section>
       )}
 
-      {isFlow && (
-        <section class="detail-two-col" aria-labelledby="samples-heading">
-          <div class="detail-section-label"><h2 id="samples-heading">生成样例</h2></div>
-          <figure class="detail-visual">
-            <img src={sitePath('/media/flow-samples.webp')} alt="同一提示词下，基础模型、FlowDIVA、FlowAWR 的生成图像并列对照" loading="lazy" />
-            <figcaption>从左至右为 SD3.5-M、FlowDIVA 和 FlowAWR。</figcaption>
-          </figure>
-        </section>
-      )}
+      {isFlow && <FlowDivaFigures />}
 
       {detail.videos && (
         <section class="detail-two-col" id="project-demo" aria-labelledby="demo-heading">

@@ -1,0 +1,96 @@
+---
+import { sitePath } from '../sitePath';
+
+const figures = [
+  {
+    title: '方法概览',
+    file: 'flowdiva-method.webp',
+    width: 2035,
+    height: 838,
+    alt: 'FlowDIVA 的训练与推理流程，包含质量优势、多样性优势、无条件参考正则化和时间步调度 CFG',
+    caption: '训练阶段用 VDAA 分配样本级多样性优势，用 URR 保留无条件生成先验。推理阶段通过 TV-CFG 按时间步调整引导强度。',
+    wide: true,
+  },
+  {
+    title: '同提示词生成对比',
+    file: 'flowdiva-comparison.webp',
+    width: 2100,
+    height: 1244,
+    alt: 'FlowDIVA、DiffusionNFT 和 FlowAWR 在长颈鹿、熊猫、人像和汽车四组提示词下的生成样本对照',
+    caption: '给定同一提示词，FlowDIVA 生成的样本在主体外观、视角和场景构图上有更丰富的变化。',
+    wide: true,
+  },
+  {
+    title: '质量与多样性的 Pareto 前沿',
+    file: 'flowdiva-pareto.webp',
+    width: 1548,
+    height: 1118,
+    alt: '四组散点图对比不同 URR、VDAA 和 CFG 配置下的归一化生成质量与多样性',
+    caption: '保留无条件先验后，调整 CFG 能覆盖更广的质量与多样性范围。结合 VDAA 与 TV-CFG 后，FlowDIVA 进一步拓展了 Pareto 前沿。',
+  },
+  {
+    title: '推理引导强度对画面的影响',
+    file: 'flowdiva-guidance.webp',
+    width: 1424,
+    height: 956,
+    alt: '同一人像提示词在平均引导强度 0.5 至 4.0 下的生成结果，附无条件与仅条件生成对照',
+    caption: '固定人像提示词，改变 TV-CFG 的平均引导强度，可观察到人物外观、背景和风格随之变化。',
+  },
+];
+---
+
+<section class="paper-figures" aria-labelledby="paper-figures-heading">
+  <h2 id="paper-figures-heading">论文图表</h2>
+  <div class="paper-figure-grid">
+    {figures.map(figure => {
+      const src = sitePath(`/media/${figure.file}`);
+      return (
+        <figure class:list={{ 'wide-figure': figure.wide }}>
+          <h3>{figure.title}</h3>
+          <a href={src} target="_blank" rel="noopener" aria-label={`查看原图：${figure.title}`}>
+            <img src={src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{figure.caption}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .paper-figures {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .paper-figures h2 { font-size: 26px; }
+  .paper-figure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin-top: 22px;
+  }
+  .wide-figure { grid-column: 1 / -1; }
+  h3 { font-size: 18px; }
+  a {
+    display: block;
+    margin-top: 12px;
+    padding: clamp(8px, 1.5vw, 18px);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: zoom-in;
+  }
+  a:hover { border-color: var(--blue); }
+  img { width: 100%; height: auto; }
+  figcaption {
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  @media (max-width: 720px) {
+    .paper-figures { margin-top: 42px; padding-top: 22px; }
+    .paper-figure-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  }
+</style>

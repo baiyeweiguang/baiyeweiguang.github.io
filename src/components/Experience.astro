@@ -11,7 +11,11 @@ import PortfolioSection from './PortfolioSection.astro';
         <img class="institution-logo" src={sitePath(experience.logo)} alt="" width="44" height="44" decoding="async" />
         <div>
           <div class="record-heading">
-            <h3>{experience.company}</h3>
+            <h3>
+              {experience.projectSlug ? (
+                <a class="experience-project-link" href={sitePath(`/projects/${experience.projectSlug}/`)}>{experience.company}</a>
+              ) : experience.company}
+            </h3>
             <span class="record-date">{experience.dateRange}</span>
           </div>
           <p class="record-role">{experience.title}</p>
@@ -27,3 +31,15 @@ import PortfolioSection from './PortfolioSection.astro';
     ))}
   </ul>
 </PortfolioSection>
+
+<style>
+  .experience-project-link {
+    text-decoration: underline;
+    text-decoration-color: #b4c9dd;
+    text-underline-offset: .2em;
+  }
+  .experience-project-link:hover {
+    color: var(--blue);
+    text-decoration-color: currentColor;
+  }
+</style>
