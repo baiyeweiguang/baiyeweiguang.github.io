@@ -2,7 +2,7 @@
 import { siteConfig } from '../config';
 import PortfolioSection from './PortfolioSection.astro';
 
-const { awards, patent, englishTests } = siteConfig;
+const { awards, robomasterAwards, patent, englishTests } = siteConfig;
 ---
 
 <PortfolioSection id="honors" title="荣誉与资质">
@@ -18,6 +18,23 @@ const { awards, patent, englishTests } = siteConfig;
           <p class="record-role">{award.description} · {award.result}</p>
         </li>
       ))}
+      <li>
+        <h4 id="robomaster-awards">{robomasterAwards.title}</h4>
+        <ul class="robomaster-seasons" aria-labelledby="robomaster-awards">
+          {robomasterAwards.seasons.map(season => (
+            <li class="robomaster-season">
+              <time class="record-date" datetime={season.year}>{season.year}</time>
+              <div>
+                <div class="season-heading">
+                  <strong>{season.result}</strong>
+                  <span>{season.role}</span>
+                </div>
+                <p class="record-role">{season.placements.join(' · ')}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </li>
     </ul>
   </section>
   <section class="honor-group" aria-labelledby="patent-heading">
@@ -35,3 +52,36 @@ const { awards, patent, englishTests } = siteConfig;
     </ul>
   </section>
 </PortfolioSection>
+
+<style>
+  #robomaster-awards {
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.5;
+  }
+
+  .robomaster-seasons { margin-top: 6px; }
+
+  .robomaster-season {
+    display: grid;
+    grid-template-columns: 4ch minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .robomaster-season:first-child { border-top: 0; }
+  .robomaster-season:last-child { padding-bottom: 0; }
+
+  .season-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    font-size: 15px;
+  }
+
+  .season-heading span { color: var(--text); }
+  .robomaster-season .record-role { margin-top: 2px; }
+</style>

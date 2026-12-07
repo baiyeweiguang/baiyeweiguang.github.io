@@ -94,8 +94,15 @@ export const siteConfig = {
   awards: [
     { title: '中国机器人及人工智能大赛', description: '机器人应用赛 · 智能驾驶', result: '全国一等奖', date: '2024.08' },
     { title: '全国大学生智能汽车竞赛', description: '室外 ROS 无人车竞速组', result: '全国一等奖', date: '2022.12' },
-    { title: 'RoboMaster 机甲大师赛', description: '全国大学生机器人大赛', result: '全国二等奖、三等奖', date: '2022 — 2024' },
   ],
+  robomasterAwards: {
+    title: '全国大学生机器人大赛 RoboMaster 机甲大师超级对抗赛',
+    seasons: [
+      { year: '2024', role: '视觉组组长', result: '全国二等奖', placements: ['中部赛区 8 强', '全国 32 强'] },
+      { year: '2023', role: '核心队员', result: '全国三等奖', placements: ['南部赛区 32 强'] },
+      { year: '2022', role: '正式队员', result: '全国二等奖', placements: ['南部赛区 10 强', '全国 32 强'] },
+    ],
+  },
   patent: { title: '充电接口姿态检测方法', description: '授权发明专利 · 第二发明人', number: 'ZL202410622183.4', date: '2024.06' },
   englishTests: [
     { label: '大学英语四级（CET-4）', score: 611 },
