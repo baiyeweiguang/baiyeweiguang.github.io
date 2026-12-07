@@ -10,7 +10,7 @@ export const siteConfig = {
     {
       slug: 'worldsplice', name: 'WorldSplice', subtitle: '面向可交互 3D 世界的 Coding Agent 系统', category: 'agent', categoryLabel: 'Agent 系统', date: '2026.11',
       description: '我基于 Pi 和 Three.js 搭建了 WorldSplice。给它一段参考视频，或告诉它想去的地点和路线，Agent 就能根据画面建模或自行查找资料，创建可漫游的 3D 世界。用户可以在试玩时继续修改场景，并导出与玩家视角对齐的渲染数据。',
-      image: '/media/worldsplice/cover.webp', imageAlt: '同一视角下，TUM 参考视频和重建的办公室都能看到地球仪与黄色骰子',
+      image: '/media/worldsplice/proxy-rendered.webp', imageAlt: '从提示词到可编辑的 3D 世界、多路 Proxy 和 AI 单帧重渲染的对比图',
       link: 'https://github.com/baiyeweiguang/WorldSplice',
       keywords: ['Coding Agent', '3D 世界编辑', 'G-buffer'],
       demoLabel: '看 3 个演示',
