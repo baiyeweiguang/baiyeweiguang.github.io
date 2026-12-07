@@ -100,7 +100,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .project-list { gap: 16px; }
 .project-entry {
   display: grid;
-  grid-template-columns: minmax(120px, 25%) minmax(0, 1fr);
+  grid-template-columns: minmax(120px, 33%) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
   background: var(--bg);
@@ -114,7 +114,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  padding: 6px;
+  padding: 4px;
   background: #fff;
   border-radius: 8px;
 }
@@ -258,8 +258,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .record h3, .project-entry h3 { font-size: 20px; }
   .record { padding: 19px 0; }
   .record-date { font-size: 13px; }
-  .project-entry { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 17px; }
-  .project-thumbnail { aspect-ratio: 16 / 8; }
+  .project-entry { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 14px; }
+  .project-thumbnail { aspect-ratio: 16 / 10; }
   .compare-controls > span { margin-left: 0; }
   .contact-section { padding-top: 60px; }
   .contact-inner { display: block; padding-bottom: 50px; }
