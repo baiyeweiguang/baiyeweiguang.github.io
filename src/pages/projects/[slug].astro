@@ -144,10 +144,10 @@ const isEdit = project.slug === 'ekfedit';
           <p>用户改变物体的位置或赛道的走向后，引擎会把新的几何关系和可见区域写进同帧 Proxy。Renderer 可以据此保留空间布局，同时重新生成材质、光照，甚至整个场景的外观。</p>
           <figure>
             <a href={sitePath('/media/worldsplice/proxy-rendered.webp')} target="_blank" rel="noopener" aria-label="查看 WorldSplice Proxy 渲染对比原图">
-              <img src={sitePath('/media/worldsplice/proxy-rendered.webp')} width="1728" height="1078" loading="lazy" decoding="async"
-                alt="两行同机位对比。上行为 TUM 办公室、深度与语义掩码、真实质感示意；下行为赛车关卡、白模与表面法线、深海竞速示意。" />
+              <img src={sitePath('/media/worldsplice/proxy-rendered.webp')} width="2048" height="1053" loading="lazy" decoding="async"
+                alt="从提示词到重新渲染的两组对比。TUM 办公室展示深度、语义掩码和真实质感示意。林间赛车展示白模、表面法线和深海竞速示意。" />
             </a>
-            <figcaption>左列为引擎原画面，中列为同帧导出的 Proxy，右列为 AI 生成的单帧渲染示意。</figcaption>
+            <figcaption>从左至右依次为输入提示词、可持续编辑的 3D 世界、同帧导出的多路 Proxy 和 AI 生成的单帧渲染示意。</figcaption>
           </figure>
         </section>
       )}
