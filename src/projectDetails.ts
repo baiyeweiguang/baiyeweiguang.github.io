@@ -4,29 +4,63 @@ interface ProjectDetail {
   outcomes: (string | { text: string; link: { label: string; href: string } })[];
   resources: { label: string; href: string }[];
   figures?: { src: string; alt: string; caption: string; width: number; height: number }[];
-  videos?: { title: string; caption: string; src: string; poster: string; width: number; height: number }[];
+  videos?: {
+    title: string;
+    caption: string;
+    src: string;
+    poster: string;
+    width: number;
+    height: number;
+    prompt?: string;
+    result?: string;
+  }[];
 }
 
 export const projectDetails: Record<string, ProjectDetail> = {
   worldsplice: {
-    context: '我希望让用户边玩边改一个 3D 世界。Agent 需要理解当前场景、修改场景与规则，再从玩家视角检查改动。',
+    context: 'WorldSplice 把 Coding Agent 接入可运行的 3D 世界。Agent 根据参考资料编辑场景源码、发布修订，再从玩家视角检查改动。玩家可以边走边改，同一次模拟还能为外部 Renderer 提供渲染条件。',
     actions: [
       {
-        title: '搭建世界编辑 Agent',
-        text: '基于 Pi 构建 Harness，为每个世界配置独立工作区和执行沙箱。实现相机观测、实体查询与代码提交工具，让 Agent 根据运行反馈修改代码。',
+        title: '让 Agent 找到要改的对象',
+        text: '我为每个世界建立独立工作区，用 WORLD.md 保存创作意图，用 state.md 关联实体、系统与源码。WorldAgent 可以检索资料、查询当前世界、修改代码，并从玩家视角复查结果。',
       },
       {
-        title: '实现边玩边改',
-        text: '用 Three.js 和 Rapier 搭建可玩的世界模板，分离运行版本和编辑版本，通过热补丁应用改动。用分层记忆保存创作意图及实体与代码的映射。',
+        title: '让试玩和版本对比共用一套世界',
+        text: '我把工作区草稿、已发布修订和玩家存档分开管理。Agent 通过 world_patch 提交修订。Three.js 运行时按固定步长推进模拟，可在相同相机与时刻回放两个版本，检查一次修改究竟改变了什么。',
       },
       {
-        title: '对接生成式渲染',
-        text: '用 WebGL 2 从同一相机、同一时刻采集 RGB、白模、深度、法线、语义和运动向量等九类通道，供外部渲染模型使用。',
+        title: '为 Renderer 提供对齐的输入',
+        text: '我在 WorldEngine 中实现按需采集。RGB、白模、基色、深度、法线、金属度、粗糙度、语义和运动向量取自同一相机和模拟时刻。离线序列记录帧、tick 与通道文件，实时订阅者可接收所选通道。',
       },
     ],
-    outcomes: [
-      '在浏览器打通世界游玩、Agent 编辑与多通道预览。',
-      '连续编辑任务中，分层记忆使 Token 用量减少 50% 以上。',
+    outcomes: [],
+    videos: [
+      {
+        title: '从 TUM 参考视频重建办公室',
+        caption: '先用 10 秒参考视频的 RGB 画面建立基线，再依据相机与深度观测修正桌面物体和柜体。00:46 起，原视频、RGB 基线与修正版沿同一相机轨迹并排播放。',
+        result: '在本次 16 个标定机位上，相对深度误差落在 5% 容差内的有效像素占比从 52.68% 增至 83.34%。两次比较均取 tick 0，以同一份观测深度为参照，各评估 2,131,954 个有效像素。',
+        src: '/media/worldsplice/tum.mp4',
+        poster: '/media/worldsplice/tum-poster.webp',
+        width: 1920,
+        height: 1080,
+      },
+      {
+        title: '从一句话创建创新港校园漫游',
+        prompt: '请自行搜索资料，重建西安交通大学创新港校区的世界，漫游路线从风帆广场到涵英楼。',
+        caption: 'Agent 自行检索校园设计图、航拍和建筑照片，搭建风帆广场至涵英楼的路线。00:33 起进入实机漫游，经西迁大道和西迁广场抵达涵英楼南入口。沿途间距据公开资料近似还原。',
+        src: '/media/worldsplice/innovation-harbour.mp4',
+        poster: '/media/worldsplice/innovation-harbour-poster.webp',
+        width: 1920,
+        height: 1080,
+      },
+      {
+        title: '从玩家视角导出多路 Proxy',
+        caption: '角色穿过街道时，右侧接收窗口同步显示多个渲染通道。观察道路边界和角色轮廓，可以看到它们随同一次移动一起变化。',
+        src: '/media/worldsplice/proxy.mp4',
+        poster: '/media/worldsplice/proxy-poster.webp',
+        width: 1920,
+        height: 984,
+      },
     ],
     resources: [
       { label: '落球示例与运行说明', href: 'https://github.com/baiyeweiguang/WorldSplice#readme' },

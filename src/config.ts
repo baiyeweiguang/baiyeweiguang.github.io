@@ -8,13 +8,13 @@ export const siteConfig = {
   aboutMe: '我是西安交通大学软件工程专业在读硕士，28届毕业。在校研究方向为 Diffusion / Flow 模型的应用与训练。具有Agent开发经验，近期在关注代码驱动的世界模型。本科期间连续参加RoboMaster、智能车等竞赛，并获得全国一、二等奖若干。',
   projects: [
     {
-      slug: 'worldsplice', name: 'WorldSplice', subtitle: '交互世界生成和Proxy导出的Harness', category: 'agent', categoryLabel: 'Agent 系统', date: '2026.11',
-      description: '用自然语言创建可玩的 3D 世界。在游玩过程中，让 Coding Agent 持续修改场景与规则，并将对齐的多通道观测交给扩散渲染器。',
-      image: '/media/worldsplice-poster.webp', imageAlt: 'WorldSplice 实际演示：第一人称世界、Agent 对话和同步 G-Buffer 通道',
+      slug: 'worldsplice', name: 'WorldSplice', subtitle: '面向可交互 3D 世界的 Coding Agent 系统', category: 'agent', categoryLabel: 'Agent 系统', date: '2026.11',
+      description: '我基于 Pi 和 Three.js 搭建了 WorldSplice。给它一段参考视频，或告诉它想去的地点和路线，Agent 就能根据画面建模或自行查找资料，创建可漫游的 3D 世界。用户可以在试玩时继续修改场景，并导出与玩家视角对齐的渲染数据。',
+      image: '/media/worldsplice/cover.webp', imageAlt: '同一视角下，TUM 参考视频和重建的办公室都能看到地球仪与黄色骰子',
       link: 'https://github.com/baiyeweiguang/WorldSplice',
-      keywords: ['AI Agents', 'Agent Harness', 'Code World Models', '3D Simulation'],
-      demoLabel: '观看演示',
-      metric: '50%+', metricLabel: '连续编辑任务 Token 减少',
+      keywords: ['Coding Agent', '3D 世界编辑', 'G-buffer'],
+      demoLabel: '看 3 个演示',
+      metric: '9 类', metricLabel: '可按需导出的渲染通道',
     },
     {
       slug: 'flowdiva', name: 'FlowDIVA', subtitle: '图像生成模型后训练算法', category: 'research', categoryLabel: '生成模型研究', date: '2026.05 — 2026.10',

@@ -320,6 +320,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 .demo-clip video { display: block; width: 100%; height: auto; background: #111; border-radius: 10px; }
 .demo-clip figcaption { margin-top: 8px; color: var(--text); font-size: 14px; }
 .detail-resources { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.world-demos { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.world-demos .video-list { gap: 36px; }
+.world-demos .demo-clip h3 { font-size: 20px; }
+.world-demos .demo-clip figcaption, .world-proxy figcaption { font-size: 15px; line-height: 1.65; }
+.demo-prompt, .demo-measurement {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid #a7bbd7;
+  background: #f6f8fb;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.world-proxy { margin-top: 42px; }
+.world-proxy h2 { font-size: 22px; }
+.world-proxy > p { margin-top: 12px; color: var(--text); }
+.world-proxy figure { margin-top: 15px; }
+.world-proxy a { display: block; cursor: zoom-in; }
+.world-proxy img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.world-proxy figcaption { margin-top: 8px; color: var(--text); }
 
 @media (max-width: 640px) {
   .institution-record { grid-template-columns: 36px minmax(0, 1fr); gap: 11px; }

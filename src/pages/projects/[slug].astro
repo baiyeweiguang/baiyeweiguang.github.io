@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import Compare from '../../components/Compare.astro';
 import FlowDivaFigures from '../../components/FlowDivaFigures.astro';
+import WorldSpliceArchitecture from '../../components/WorldSpliceArchitecture.astro';
 import { siteConfig } from '../../config';
 import { projectDetails } from '../../projectDetails';
 import { sitePath } from '../../sitePath';
@@ -18,7 +19,7 @@ const isFlow = project.slug === 'flowdiva';
 const isEdit = project.slug === 'ekfedit';
 ---
 
-<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description}>
+<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description} image={isWorld ? project.image : undefined}>
   <main id="main">
     <header class="detail-hero">
       <div class="container">
@@ -43,6 +44,7 @@ const isEdit = project.slug === 'ekfedit';
                   <Icon name={isEdit ? 'spark' : 'play'} size={18} />{project.demoLabel}
                 </a>
               )}
+              {isWorld && <a class="button button-white" href="#architecture">技术架构</a>}
               {project.link && (
                 <a class="button button-white" href={project.link} target="_blank" rel="noopener noreferrer">
                   <Icon name="github" size={18} />
@@ -64,59 +66,43 @@ const isEdit = project.slug === 'ekfedit';
     </header>
 
     <div class="container detail-content">
-      <section class="detail-two-col" aria-labelledby="context-heading">
-        <div class="detail-section-label"><h2 id="context-heading">项目背景</h2></div>
-        <div class="detail-prose"><p>{detail.context}</p></div>
-      </section>
+      {isWorld ? <WorldSpliceArchitecture /> : (
+        <>
+          <section class="detail-two-col" aria-labelledby="context-heading">
+            <div class="detail-section-label"><h2 id="context-heading">项目背景</h2></div>
+            <div class="detail-prose"><p>{detail.context}</p></div>
+          </section>
 
-      <section class="detail-two-col" aria-labelledby="contribution-heading">
-        <div class="detail-section-label"><h2 id="contribution-heading">我的贡献</h2></div>
-        <div class="approach-grid">
-          {detail.actions.map(action => (
-            <article class="approach-item"><h3>{action.title}</h3><p>{action.text}</p></article>
-          ))}
-        </div>
-      </section>
+          <section class="detail-two-col" aria-labelledby="contribution-heading">
+            <div class="detail-section-label"><h2 id="contribution-heading">我的贡献</h2></div>
+            <div class="approach-grid">
+              {detail.actions.map(action => (
+                <article class="approach-item"><h3>{action.title}</h3><p>{action.text}</p></article>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
-      <section class="detail-two-col" id="results" aria-labelledby="results-heading">
-        <div class="detail-section-label"><h2 id="results-heading">项目成果</h2></div>
-        <div class="detail-results">
-          <ul>
-            {detail.outcomes.map(outcome => (
-              <li>
-                <Icon name="check" size={18} />
-                <div>
-                  {typeof outcome === 'string' ? outcome : outcome.text}
-                  {typeof outcome !== 'string' && (
-                    <a class="result-source" href={outcome.link.href} target="_blank" rel="noopener noreferrer">
-                      {outcome.link.label}
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {isWorld && (
-        <section class="detail-two-col" id="project-demo" aria-labelledby="demo-heading">
-          <div class="detail-section-label"><h2 id="demo-heading">运行演示</h2></div>
-          <div class="video-list">
-            <figure class="detail-visual">
-              <video controls playsinline preload="metadata" width="1200" height="652" poster={sitePath('/media/worldsplice-poster.webp')} aria-label="WorldSplice 实际运行演示">
-                <source src={sitePath('/media/worldsplice.mp4')} type="video/mp4" />
-                <a href={sitePath('/media/worldsplice.mp4')}>下载录像</a>
-              </video>
-              <figcaption>左侧为可玩世界与 Agent 对话，右侧为同步的多通道观测。</figcaption>
-            </figure>
-            <figure class="detail-visual">
-              <video controls playsinline preload="metadata" width="1920" height="1038" poster={sitePath('/media/worldsplice-demo-2.webp')} aria-label="WorldSplice 第二段运行演示">
-                <source src={sitePath('/media/worldsplice-demo-2.mp4')} type="video/mp4" />
-                <a href={sitePath('/media/worldsplice-demo-2.mp4')}>下载第二段演示</a>
-              </video>
-              <figcaption>WorldSplice 补充演示。</figcaption>
-            </figure>
+      {detail.outcomes.length > 0 && (
+        <section class="detail-two-col" id="results" aria-labelledby="results-heading">
+          <div class="detail-section-label"><h2 id="results-heading">项目成果</h2></div>
+          <div class="detail-results">
+            <ul>
+              {detail.outcomes.map(outcome => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <div>
+                    {typeof outcome === 'string' ? outcome : outcome.text}
+                    {typeof outcome !== 'string' && (
+                      <a class="result-source" href={outcome.link.href} target="_blank" rel="noopener noreferrer">
+                        {outcome.link.label}
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
@@ -131,20 +117,38 @@ const isEdit = project.slug === 'ekfedit';
       {isFlow && <FlowDivaFigures />}
 
       {detail.videos && (
-        <section class="detail-two-col" id="project-demo" aria-labelledby="demo-heading">
+        <section class:list={['detail-two-col', { 'world-demos': isWorld }]} id="project-demo" aria-labelledby="demo-heading">
           <div class="detail-section-label"><h2 id="demo-heading">项目演示</h2></div>
           <div class="video-list">
             {detail.videos.map(video => (
               <figure class="demo-clip">
                 <h3>{video.title}</h3>
+                {video.prompt && <blockquote class="demo-prompt">「{video.prompt}」</blockquote>}
                 <video controls playsinline preload="none" poster={sitePath(video.poster)} width={video.width} height={video.height} aria-label={video.title}>
                   <source src={sitePath(video.src)} type="video/mp4" />
                   <a href={sitePath(video.src)}>下载演示视频</a>
                 </video>
-                <figcaption>{video.caption}</figcaption>
+                <figcaption>
+                  {video.caption}
+                  {video.result && <p class="demo-measurement">{video.result}</p>}
+                </figcaption>
               </figure>
             ))}
           </div>
+        </section>
+      )}
+
+      {isWorld && (
+        <section class="world-proxy" aria-labelledby="world-proxy-heading">
+          <h2 id="world-proxy-heading">从可编辑的世界到渲染画面</h2>
+          <p>用户改变物体的位置或赛道的走向后，引擎会把新的几何关系和可见区域写进同帧 Proxy。Renderer 可以据此保留空间布局，同时重新生成材质、光照，甚至整个场景的外观。</p>
+          <figure>
+            <a href={sitePath('/media/worldsplice/proxy-rendered.webp')} target="_blank" rel="noopener" aria-label="查看 WorldSplice Proxy 渲染对比原图">
+              <img src={sitePath('/media/worldsplice/proxy-rendered.webp')} width="1728" height="1078" loading="lazy" decoding="async"
+                alt="两行同机位对比。上行为 TUM 办公室、深度与语义掩码、真实质感示意；下行为赛车关卡、白模与表面法线、深海竞速示意。" />
+            </a>
+            <figcaption>左列为引擎原画面，中列为同帧导出的 Proxy，右列为 AI 生成的单帧渲染示意。</figcaption>
+          </figure>
         </section>
       )}
 

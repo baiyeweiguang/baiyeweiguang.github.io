@@ -1,0 +1,136 @@
+---
+import { projectDetails } from '../projectDetails';
+
+const { context, actions } = projectDetails.worldsplice;
+---
+
+<section id="architecture" class="world-architecture" aria-labelledby="architecture-heading">
+  <h2 id="architecture-heading">技术架构</h2>
+  <p>{context}</p>
+
+  <figure class="architecture-diagram" aria-label="WorldSplice 数据流">
+    <ol class="architecture-flow" aria-label="从参考资料到可运行的世界">
+      <li><strong>参考视频 / 地点与路线</strong></li>
+      <li><strong>WorldAgent</strong><span>基于 Pi 查资料、编辑源码</span></li>
+      <li><strong>世界工作区</strong><span>保存草稿与已发布修订</span></li>
+      <li><strong>WorldEngine</strong><span>加载修订、推进模拟</span></li>
+    </ol>
+    <p class="architecture-feedback">
+      <strong>WorldEngine → WorldAgent</strong>
+      <span>反馈相机观测、实体查询与修订状态</span>
+    </p>
+    <ul class="architecture-outputs" aria-label="WorldEngine 输出">
+      <li>玩家试玩与交互</li>
+      <li>同相机、同 tick 的 Proxy <span aria-hidden="true">→</span> 外部 Renderer</li>
+    </ul>
+  </figure>
+
+  <h3>我的贡献</h3>
+  <div class="world-contributions">
+    {actions.map(action => (
+      <article>
+        <h4>{action.title}</h4>
+        <p>{action.text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .world-architecture h2 { font-size: 26px; }
+  .world-architecture > p { margin-top: 12px; max-width: 850px; color: var(--text); }
+  .architecture-diagram {
+    margin: 24px 0 30px;
+    padding: clamp(16px, 2.8vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f6f8fb;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .architecture-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .architecture-flow li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 76px;
+    padding: 12px;
+    border: 1px solid #dbe2ec;
+    border-radius: 9px;
+    background: white;
+    text-align: center;
+  }
+  .architecture-flow span { color: var(--text); }
+  .architecture-flow li + li::before {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 30px;
+    transform: translateY(-50%);
+    color: #536e92;
+    font-size: 20px;
+  }
+  .architecture-feedback {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 14px 0 0 calc(25% + 8px);
+    padding: 8px 12px;
+    border: 1px dashed #91a9ca;
+    border-radius: 9px;
+    color: #274f80;
+    text-align: center;
+  }
+  .architecture-outputs {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .architecture-outputs li {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #e8eef7;
+    color: #304764;
+  }
+  .world-architecture h3 { font-size: 20px; }
+  .world-contributions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 15px;
+  }
+  .world-contributions article { border-top: 1px solid var(--line); padding-top: 14px; }
+  .world-contributions h4 { margin-bottom: 8px; font-size: 17px; }
+  .world-contributions p { color: var(--text); font-size: 16px; }
+  @media (max-width: 700px) {
+    .architecture-flow { grid-template-columns: 1fr; gap: 24px; }
+    .architecture-flow li { min-height: 54px; }
+    .architecture-flow li + li::before {
+      content: '↓';
+      top: auto;
+      right: 0;
+      bottom: 100%;
+      left: 0;
+      width: auto;
+      height: 24px;
+      transform: none;
+      line-height: 24px;
+    }
+    .architecture-feedback { margin-left: 0; }
+    .architecture-outputs { justify-content: center; }
+    .world-contributions { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>

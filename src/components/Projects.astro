@@ -33,6 +33,7 @@ import PortfolioSection from './PortfolioSection.astro';
               {project.demoLabel && (
                 <a href={`${path}#project-demo`}><Icon name="play" size={15} />{project.demoLabel}</a>
               )}
+              {project.slug === 'worldsplice' && <a href={`${path}#architecture`}>技术架构</a>}
               {project.link && (
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
                   <Icon name="github" size={16} />{project.referenceCode ? '参考代码（非完整项目）' : '代码'}
