@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Compare from '../../components/Compare.astro';
 import FlowDivaFigures from '../../components/FlowDivaFigures.astro';
 import WorldSpliceArchitecture from '../../components/WorldSpliceArchitecture.astro';
+import VelaGallery from '../../components/VelaGallery.astro';
 import { siteConfig } from '../../config';
 import { projectDetails } from '../../projectDetails';
 import { sitePath } from '../../sitePath';
@@ -15,11 +16,12 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const detail = projectDetails[project.slug];
 const isWorld = project.slug === 'worldsplice';
+const isVela = project.slug === 'vela';
 const isFlow = project.slug === 'flowdiva';
 const isEdit = project.slug === 'ekfedit';
 ---
 
-<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description} image={isWorld ? project.image : undefined}>
+<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description} image={isWorld || isVela ? project.image : undefined}>
   <main id="main">
     <header class="detail-hero">
       <div class="container">
@@ -66,6 +68,7 @@ const isEdit = project.slug === 'ekfedit';
     </header>
 
     <div class="container detail-content">
+      {isVela && <VelaGallery />}
       {isWorld ? <WorldSpliceArchitecture /> : (
         <>
           <section class="detail-two-col" aria-labelledby="context-heading">

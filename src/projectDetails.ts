@@ -67,6 +67,38 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { label: 'G-Buffer 通道定义', href: 'https://github.com/baiyeweiguang/WorldSplice/blob/main/WorldEngine/src/capture-channels.ts' },
     ],
   },
+  vela: {
+    context: '《星轨花盘》外圈的 120 个刻度遵循同一条排布规则。直接生成 SVG 时，模型要反复写出相似的标签和旋转角度。用 VELA（Vector Expression Language for Agents），模型只需写一次规则，编译器就能算出每个刻度的位置并生成对应的图形。',
+    actions: [
+      {
+        title: '面向模型的语法设计',
+        text: '保留 SVG 的元素名和文档树，用位置参数缩短常见图形的写法，用属性展开复用样式。计算部分沿用常见的 JavaScript 语法，并根据分词结果选择关键字。',
+      },
+      {
+        title: '在编译期生成几何与动画',
+        text: '实现支持函数、循环和递归的编译器。函数计算坐标，参数化宏生成图形节点。同一段程序可以通过调整参数增加曲线密度或关键帧数量，输出标准 SVG。',
+      },
+      {
+        title: '从渲染结果追溯到源码',
+        text: '为输出节点记录源码位置和宏调用链，按生成步骤导出 SVG 快照。检查器跟踪尚未解析的引用，便于定位缺失的渐变、裁剪路径或重复的 ID。',
+      },
+    ],
+    outcomes: [
+      {
+        text: '把分形树的递归深度从 5 改到 7，花苞从 32 个增加到 128 个。编译后的 SVG 从 3,510 增至 14,521 个 Token，两份 VELA 源码均为 171 个 Token。',
+        link: { label: '查看分形树示例', href: 'https://github.com/baiyeweiguang/VELA/blob/main/examples/branches.vela' },
+      },
+      {
+        text: '将 8 份已有 SVG 自动导入 VELA 并进行精确优化，用 o200k_base 统计的 Token 总数从 13,375 降至 10,777，减少 19.42%。',
+        link: { label: '查看逐例计数与渲染验证', href: 'https://github.com/baiyeweiguang/VELA/tree/main/benchmarks' },
+      },
+    ],
+    resources: [
+      { label: '模型生成指南', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/model-guide.md' },
+      { label: '语言规范', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/spec.md' },
+      { label: '编译器使用说明', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/usage.md' },
+    ],
+  },
   flowdiva: {
     context: '图像模型经过奖励后训练后，同一提示词常生成相似的构图。我在西湖大学 AGI Lab 研究了无条件生成分支的坍塌，以及它如何削弱 CFG 对多样性的调节能力。',
     actions: [

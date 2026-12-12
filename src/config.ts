@@ -17,6 +17,15 @@ export const siteConfig = {
       metric: '9 类', metricLabel: '可按需导出的渲染通道',
     },
     {
+      slug: 'vela', name: 'VELA', subtitle: '面向大模型的矢量绘图语言', category: 'agent', categoryLabel: '语言与编译器', date: '2026.12',
+      description: '我设计了 VELA 语言和编译器，让大语言模型用函数和宏描述图形结构与运动规律。编译器计算路径坐标和动画关键帧，生成可在浏览器中播放的 SVG。',
+      image: '/media/vela/cover.webp', imageAlt: '用 VELA 绘制的《海风顺行》，一只系红围巾的白鹈鹕沿海岸骑车',
+      link: 'https://github.com/baiyeweiguang/VELA',
+      keywords: ['LLM', 'SVG', 'DSL', 'Compiler'],
+      demoLabel: '查看动画',
+      metric: '−86.52%', metricLabel: '《海风顺行》源码 Token 数（相较 SVG）',
+    },
+    {
       slug: 'flowdiva', name: 'FlowDIVA', subtitle: '图像生成模型后训练算法', category: 'research', categoryLabel: '生成模型研究', date: '2026.05 — 2026.10',
       description: '针对奖励后训练中的模式坍塌，保留无条件先验、引入样本级多样性优势，并在推理时调控质量与多样性的权衡。',
       image: '/media/flow-samples.webp', imageAlt: 'FlowDIVA 论文中的 SD3.5-M、FlowDIVA 与 FlowAWR 生成样本对照',

@@ -1,0 +1,105 @@
+---
+import { sitePath } from '../sitePath';
+
+const examples = [
+  {
+    name: 'pelican',
+    title: '海风顺行',
+    alt: '白鹈鹕骑车经过海边的灯塔，红围巾随风飘动',
+    caption: '两条腿共用一个姿态函数，左右脚踏相差半圈。编译器每圈采样 48 次，根据腿长和脚踏位置算出膝盖与脚踝的轨迹。',
+    width: 1200, height: 900, sourceTokens: 6998, svgTokens: 51912,
+  },
+  {
+    name: 'astrolabe',
+    title: '星轨花盘',
+    alt: '星空中的三层花瓣以不同速度旋转，青绿、蓝紫和金色曲线相互交织',
+    caption: '三层花盘复用同一个宏。改变半径、花瓣数和转角，编译器就能生成 28 片花瓣上的 252 条贝塞尔曲线。',
+    width: 640, height: 640, sourceTokens: 961, svgTokens: 20356,
+  },
+];
+---
+
+<section id="project-demo" aria-labelledby="vela-demo-heading">
+  <h2 id="vela-demo-heading">SVG 动画演示</h2>
+  <div class="examples">
+    {examples.map(example => {
+      const svg = sitePath(`/media/vela/${example.name}.svg`);
+      const saving = (100 * (1 - example.sourceTokens / example.svgTokens)).toFixed(2);
+      return (
+        <figure>
+          <object id={example.name} data={svg} type="image/svg+xml" width={example.width} height={example.height}
+            aria-label={example.alt} role="img">
+            <img src={svg} alt={example.alt} />
+          </object>
+          <figcaption>
+            <div class="caption-heading">
+              <h3>{example.title}</h3>
+              <button type="button" class="text-link" aria-controls={example.name} hidden>暂停动画</button>
+            </div>
+            <p>{example.caption}</p>
+            <p class="counts">
+              <span>VELA {example.sourceTokens.toLocaleString('en-US')}</span>
+              <span>SVG {example.svgTokens.toLocaleString('en-US')}</span>
+              <strong>节省 {saving}%</strong>
+            </p>
+            <div class="entry-links">
+              <a href={`https://github.com/baiyeweiguang/VELA/blob/main/examples/${example.name}.vela`}
+                target="_blank" rel="noopener noreferrer">查看 VELA 源码</a>
+              <a href={svg} target="_blank" rel="noopener">打开 SVG</a>
+            </div>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+  <p class="note">Token 数按 o200k_base 分词器统计，比较每幅作品的完整可读版 VELA 源码与它编译出的 SVG。</p>
+</section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const figure of document.querySelectorAll('#project-demo .examples figure')) {
+    const animation = figure.querySelector('object');
+    const button = figure.querySelector('button');
+    if (!animation || !button) continue;
+
+    const connectPlayback = () => {
+      const svg = animation.contentDocument?.querySelector('svg');
+      if (!svg) return;
+      if (reducedMotion.matches) svg.pauseAnimations();
+      const updateLabel = () => {
+        button.textContent = svg.animationsPaused() ? '播放动画' : '暂停动画';
+      };
+      button.onclick = () => {
+        if (svg.animationsPaused()) svg.unpauseAnimations();
+        else svg.pauseAnimations();
+        updateLabel();
+      };
+      updateLabel();
+      button.hidden = false;
+    };
+    animation.addEventListener('load', connectPlayback);
+    connectPlayback();
+  }
+</script>
+
+<style>
+  h2 { font-size: 22px; }
+  .examples {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    gap: 28px;
+    margin-top: 20px;
+  }
+  object { display: block; width: 100%; height: auto; border-radius: 12px; overflow: hidden; }
+  .caption-heading { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 6px; }
+  h3 { font-size: 19px; }
+  button { font-size: 14px; padding: 4px 0 4px 12px; }
+  figcaption { font-size: 15px; color: var(--text); line-height: 1.7; }
+  h3, strong { color: var(--ink); }
+  .counts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .entry-links { margin-top: 6px; }
+  .note { font-size: 14px; color: #6e6e73; margin-top: 22px; }
+  @media (max-width: 740px) {
+    .examples { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
