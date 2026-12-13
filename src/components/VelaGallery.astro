@@ -13,6 +13,13 @@ const orbit = {
 };
 const examples = [
   {
+    name: 'west-lake',
+    title: '湖心晚照',
+    alt: '夕阳下的西湖湖心亭，乌篷船从前景掠过，亭中灯笼的倒影随水波起伏',
+    caption: '镜头在 24 秒内环绕西湖湖心亭一周，沿途采样 144 个视角。利用六角亭的对称性，程序只需计算 60° 范围内的亭身和屋檐，再重复播放这段投影动画。水中灯笼的倒影则根据波面的倾斜角度逐行计算，随涟漪明灭。',
+    width: 1200, height: 800, sourceTokens: 17312, svgTokens: 2495530, animated: true,
+  },
+  {
     name: 'pelican',
     title: '海风顺行',
     alt: '白鹈鹕骑车经过海边的灯塔，红围巾随风飘动',
@@ -39,10 +46,17 @@ const examples = [
 <div class:list={['examples', { featured }]}>
   {(featured ? [orbit] : examples).map(example => {
     const svg = sitePath(`/media/vela/${example.name}.svg`);
+    const isPavilion = example.name === 'west-lake';
     const saving = (100 * (1 - example.sourceTokens / example.svgTokens)).toFixed(2);
     return (
-      <figure>
-        {example.animated ? (
+      <figure class:list={{ pavilion: isPavilion }}>
+        {isPavilion ? (
+          <div class="preview">
+            <img src={sitePath('/media/vela/west-lake.webp')} width={example.width} height={example.height} alt={example.alt} loading="lazy" />
+            <object id={example.name} data-src={svg} type="image/svg+xml" width={example.width} height={example.height}
+              aria-label={example.alt} role="img"></object>
+          </div>
+        ) : example.animated ? (
           <object id={example.name} data={svg} type="image/svg+xml" width={example.width} height={example.height}
             aria-label={example.alt} role="img">
             <img src={svg} alt={example.alt} />
@@ -77,23 +91,42 @@ const examples = [
     const button = figure.querySelector('button');
     if (!animation || !button) continue;
 
+    let paused = reducedMotion.matches;
+    let nearby = true;
+    const updatePlayback = () => {
+      const svg = animation.contentDocument?.querySelector('svg');
+      if (!svg) return;
+      if (paused || !nearby) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+      button.textContent = paused ? '播放动画' : '暂停动画';
+    };
     const connectPlayback = () => {
       const svg = animation.contentDocument?.querySelector('svg');
       if (!svg) return;
-      if (reducedMotion.matches) svg.pauseAnimations();
-      const updateLabel = () => {
-        button.textContent = svg.animationsPaused() ? '播放动画' : '暂停动画';
-      };
+      animation.classList.add('ready');
+      animation.previousElementSibling?.setAttribute('aria-hidden', 'true');
       button.onclick = () => {
-        if (svg.animationsPaused()) svg.unpauseAnimations();
-        else svg.pauseAnimations();
-        updateLabel();
+        paused = !paused;
+        updatePlayback();
       };
-      updateLabel();
+      updatePlayback();
       button.hidden = false;
     };
     animation.addEventListener('load', connectPlayback);
-    connectPlayback();
+    const source = animation.dataset.src;
+    if (source && 'IntersectionObserver' in window) {
+      // Defer the large pavilion SVG and stop its timeline when it is off screen.
+      const observer = new IntersectionObserver(([entry]) => {
+        nearby = entry.isIntersecting;
+        if (nearby && !animation.hasAttribute('data')) animation.data = source;
+        updatePlayback();
+      }, { rootMargin: '240px 0px' });
+      observer.observe(animation);
+    } else if (source) {
+      animation.data = source;
+    } else {
+      connectPlayback();
+    }
   }
 </script>
 
@@ -105,6 +138,20 @@ const examples = [
     margin-top: 20px;
   }
   figure, figcaption { display: flex; flex-direction: column; }
+  .pavilion {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .preview { position: relative; aspect-ratio: 3 / 2; }
+  .preview object { position: absolute; inset: 0; height: 100%; opacity: 0; }
+  .preview object.ready { opacity: 1; }
+  .pavilion .caption-heading { margin: 0 0 10px; }
+  .pavilion h3 { font-size: 21px; }
+  .pavilion p { line-height: 1.85; }
   figcaption { flex: 1; color: var(--text); font-size: 15px; line-height: 1.7; }
   object, img { width: 100%; height: auto; display: block; border-radius: 12px; overflow: hidden; }
   .caption-heading { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 12px 0 4px; }
@@ -116,6 +163,7 @@ const examples = [
   .entry-links { margin-top: 4px; }
   @media (max-width: 960px) {
     .examples:not(.featured) { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+    .pavilion { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     figure:last-child { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {

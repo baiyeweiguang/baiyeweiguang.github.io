@@ -22,7 +22,7 @@ export const siteConfig = {
       image: '/media/vela/orbit.webp', imageAlt: 'VELA 生成的 Orbit 动画，金色轨道环绕青色正二十面体',
       link: 'https://github.com/baiyeweiguang/VELA',
       keywords: ['LLM', '语言设计', '3D 投影', 'SVG'],
-      demoLabel: '查看动画',
+      demoLabel: '看《湖心晚照》',
       metric: '−99.46%', metricLabel: 'Orbit 源码 Token 数（相较编译后的 SVG）',
     },
     {
