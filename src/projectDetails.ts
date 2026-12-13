@@ -68,7 +68,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   vela: {
-    context: '我为大语言模型设计了矢量绘图语言 VELA（Vector Expression Language for Agents）。以 Orbit 为例，相机每转动一次，轨道的可见部分就会改变。我把几何关系和相机运动写进语言，让模型只描述一次场景，由编译器逐帧求解可见轮廓。',
+    context: 'VELA 是一门面向大语言模型的矢量绘图语言。模型用简短的程序描述图形结构和运动规律，编译器将程序转换成浏览器可直接渲染和播放的标准 SVG。重复的图形和连续的动画只需写一次规则，能减少生成路径坐标和关键帧的 Token 开销。',
     actions: [],
     outcomes: [
       {

@@ -5,6 +5,7 @@ import Compare from '../../components/Compare.astro';
 import FlowDivaFigures from '../../components/FlowDivaFigures.astro';
 import WorldSpliceArchitecture from '../../components/WorldSpliceArchitecture.astro';
 import VelaGallery from '../../components/VelaGallery.astro';
+import VelaDesign from '../../components/VelaDesign.astro';
 import { siteConfig } from '../../config';
 import { projectDetails } from '../../projectDetails';
 import { sitePath } from '../../sitePath';
@@ -21,7 +22,7 @@ const isFlow = project.slug === 'flowdiva';
 const isEdit = project.slug === 'ekfedit';
 ---
 
-<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={project.description} image={isWorld || isVela ? project.image : undefined}>
+<Layout title={`${project.name}: ${project.subtitle} | 邹承甫`} description={isVela ? detail.context : project.description} image={isWorld || isVela ? project.image : undefined}>
   <main id="main">
     <header class="detail-hero">
       <div class="container">
@@ -37,13 +38,14 @@ const isEdit = project.slug === 'ekfedit';
               {isEdit && <span>第一作者 · 已录用</span>}
             </div>
             <h1>
-              {project.name}<span class="name-dot">:</span>{' '}
-              <span class="detail-subtitle">{project.subtitle}</span>
+              {project.name}{!isVela && <span class="name-dot">:</span>}{' '}
+              <span class="detail-subtitle">{isVela ? 'Vector Expression Language for Agents' : project.subtitle}</span>
             </h1>
+            {isVela && <p class="vela-overview">{detail.context}</p>}
             <div class="button-row">
               {project.demoLabel && (
                 <a class="button button-primary" href="#project-demo">
-                  <Icon name={isEdit ? 'spark' : 'play'} size={18} />{project.demoLabel}
+                  <Icon name={isEdit ? 'spark' : 'play'} size={18} />{isVela ? '更多作品' : project.demoLabel}
                 </a>
               )}
               {isWorld && <a class="button button-white" href="#architecture">技术架构</a>}
@@ -57,19 +59,19 @@ const isEdit = project.slug === 'ekfedit';
               {isEdit && <a class="button button-white" href={sitePath('/papers/EKFEdit-IJCAI2026.pdf')} target="_blank" rel="noopener"><Icon name="file" size={18} />阅读论文</a>}
               {isFlow && <a class="button button-primary" href="#results">查看项目成果</a>}
             </div>
-            <ul class="project-keywords" aria-label="技术方向">
+            {!isVela && <ul class="project-keywords" aria-label="技术方向">
               {project.keywords.map(keyword => <li>{keyword}</li>)}
-            </ul>
+            </ul>}
           </div>
-          <aside class="detail-metric">
+          {isVela ? <VelaGallery featured /> : <aside class="detail-metric">
             <strong>{project.metric}</strong><span>{project.metricLabel}</span>
-          </aside>
+          </aside>}
         </div>
       </div>
     </header>
 
     <div class="container detail-content">
-      {isWorld ? <WorldSpliceArchitecture /> : isVela ? <VelaGallery context={detail.context} /> : (
+      {isWorld ? <WorldSpliceArchitecture /> : isVela ? <VelaDesign /> : (
         <>
           <section class="detail-two-col" aria-labelledby="context-heading">
             <div class="detail-section-label"><h2 id="context-heading">项目背景</h2></div>
@@ -87,7 +89,7 @@ const isEdit = project.slug === 'ekfedit';
         </>
       )}
 
-      {detail.outcomes.length > 0 && (
+      {!isVela && detail.outcomes.length > 0 && (
         <section class="detail-two-col" id="results" aria-labelledby="results-heading">
           <div class="detail-section-label"><h2 id="results-heading">项目成果</h2></div>
           <div class="detail-results">
@@ -189,10 +191,20 @@ const isEdit = project.slug === 'ekfedit';
 </Layout>
 
 <style>
-  .vela-heading .detail-metric span { color: #626268; }
+  .vela-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 6%;
+  }
+  .vela-heading .detail-subtitle { color: var(--ink); margin-top: 4px; font-size: clamp(20px, 2vw, 27px); }
+  .vela-overview { font-size: 17px; color: var(--text); margin-top: 22px; line-height: 1.9; }
   @media (max-width: 960px) {
     .vela-heading .button-row { gap: 8px; }
     .vela-heading .button { padding-inline: 12px; font-size: 14px; gap: 6px; }
+  }
+  @media (max-width: 800px) {
+    .vela-heading { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .vela-overview { font-size: 16px; margin-top: 16px; }
   }
   @media (max-width: 360px) {
     .vela-heading .button { padding-inline: 8px; font-size: 13px; }
