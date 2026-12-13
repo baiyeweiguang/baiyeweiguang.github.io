@@ -9,6 +9,43 @@ const trees = [
 ];
 ---
 
+<section id="features" aria-labelledby="features-heading">
+  <div class="feature-heading">
+    <h2 id="features-heading">核心特性</h2>
+    <a class="text-link" href="https://github.com/baiyeweiguang/VELA#核心特性" target="_blank" rel="noopener noreferrer">查看 README</a>
+  </div>
+  <dl>
+    <div>
+      <dt lang="en">Token-Efficient</dt>
+      <dd>通过紧凑语法、位置参数和 Tokenizer-aware 关键字设计，减少表征冗余。</dd>
+    </div>
+    <div>
+      <dt lang="en">Compile-Time Computation</dt>
+      <dd>支持编译期变量、函数、循环、条件分支和递归，用算法生成几何数据与动画关键帧。<code>Math.random()</code> 在编译时取样，<code>!seed</code> 可在源码中<a class="text-link" href="https://github.com/baiyeweiguang/VELA/blob/main/docs/spec.md#54-随机序列" target="_blank" rel="noopener noreferrer">重放随机序列</a>。</dd>
+    </div>
+    <div>
+      <dt lang="en">Structural Abstraction</dt>
+      <dd>通过属性复用、参数化宏和结构组合，让同一组样式或图形结构只需定义一次。</dd>
+    </div>
+    <div>
+      <dt lang="en">3D Projection</dt>
+      <dd>用三维坐标描述几何体，编译器负责透视或正交投影、网格消隐、方向光照和相机动画，输出标准 SVG。</dd>
+    </div>
+    <div>
+      <dt lang="en">SVG Compatibility</dt>
+      <dd>以完整保留 SVG 的表达能力为目标，支持几何、文本、渐变、滤镜和动画（Motion）等功能，编译为可直接渲染的标准 SVG。</dd>
+    </div>
+    <div>
+      <dt lang="en">Zero-Shot Friendly</dt>
+      <dd>沿用 JavaScript 的常用语法，配合精简的标准库，旨在降低模型首次使用 VELA 时的学习成本和上下文开销。</dd>
+    </div>
+    <div>
+      <dt lang="en">Process-Verifiable</dt>
+      <dd>支持逐步检查节点、跟踪引用和导出中间快照，为增量验证、视觉反馈和后续强化学习提供基础。</dd>
+    </div>
+  </dl>
+</section>
+
 <section class="walkthrough" aria-labelledby="vela-heading">
   <div>
     <h2 id="vela-heading">VELA 如何工作</h2>
@@ -82,8 +119,22 @@ const trees = [
 </script>
 
 <style>
+  .feature-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .feature-heading a { font-size: 14px; }
+  dl > div {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 30px;
+    padding: 13px 0;
+    font-size: 16px;
+    line-height: 1.8;
+    border-bottom: 1px solid var(--line);
+  }
+  dt { font-weight: 600; }
+  dd { color: var(--text); }
   .walkthrough {
     display: grid;
+    margin-top: 42px;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 6%;
     align-items: center;
@@ -107,6 +158,7 @@ const trees = [
   .switch button { min-width: 52px; line-height: 30px; font-size: 14px; border-radius: 20px; }
   .switch button[aria-pressed=true] { background: #145764; color: white; }
   @media (max-width: 800px) {
+    dl > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
     .walkthrough { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .tree figcaption { justify-content: center; }
   }
