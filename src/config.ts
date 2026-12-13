@@ -18,12 +18,12 @@ export const siteConfig = {
     },
     {
       slug: 'vela', name: 'VELA', subtitle: '面向大模型的矢量绘图语言', category: 'agent', categoryLabel: '语言与编译器', date: '2026.12',
-      description: '我设计了 VELA 语言和编译器，让大语言模型用函数和宏描述图形结构与运动规律。编译器计算路径坐标和动画关键帧，生成可在浏览器中播放的 SVG。',
-      image: '/media/vela/cover.webp', imageAlt: '用 VELA 绘制的《海风顺行》，一只系红围巾的白鹈鹕沿海岸骑车',
+      description: '我设计了 VELA 的语法与执行语义，让大模型用函数计算几何关系，用宏复用图形结构。0.3 版引入三维空间块，将相机运动、投影和遮挡关系编译为标准 SVG 动画。',
+      image: '/media/vela/orbit.webp', imageAlt: 'VELA 生成的 Orbit 动画，金色轨道环绕青色正二十面体',
       link: 'https://github.com/baiyeweiguang/VELA',
-      keywords: ['LLM', 'SVG', 'DSL', 'Compiler'],
+      keywords: ['LLM', '语言设计', '3D 投影', 'SVG'],
       demoLabel: '查看动画',
-      metric: '−86.52%', metricLabel: '《海风顺行》源码 Token 数（相较 SVG）',
+      metric: '−99.46%', metricLabel: 'Orbit 源码 Token 数（相较编译后的 SVG）',
     },
     {
       slug: 'flowdiva', name: 'FlowDIVA', subtitle: '图像生成模型后训练算法', category: 'research', categoryLabel: '生成模型研究', date: '2026.05 — 2026.10',

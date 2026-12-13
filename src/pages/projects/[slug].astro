@@ -28,7 +28,7 @@ const isEdit = project.slug === 'ekfedit';
         <nav class="breadcrumbs" aria-label="当前位置">
           <a href={sitePath('/#projects')}>全部项目</a><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span>
         </nav>
-        <div class="detail-heading">
+        <div class:list={['detail-heading', { 'vela-heading': isVela }]}>
           <div>
             <div class="project-kicker">
               <span>{project.categoryLabel}</span>
@@ -47,6 +47,7 @@ const isEdit = project.slug === 'ekfedit';
                 </a>
               )}
               {isWorld && <a class="button button-white" href="#architecture">技术架构</a>}
+              {isVela && <a class="button button-white" href="#language-design">语言设计</a>}
               {project.link && (
                 <a class="button button-white" href={project.link} target="_blank" rel="noopener noreferrer">
                   <Icon name="github" size={18} />
@@ -68,8 +69,7 @@ const isEdit = project.slug === 'ekfedit';
     </header>
 
     <div class="container detail-content">
-      {isVela && <VelaGallery />}
-      {isWorld ? <WorldSpliceArchitecture /> : (
+      {isWorld ? <WorldSpliceArchitecture /> : isVela ? <VelaGallery context={detail.context} /> : (
         <>
           <section class="detail-two-col" aria-labelledby="context-heading">
             <div class="detail-section-label"><h2 id="context-heading">项目背景</h2></div>
@@ -187,3 +187,14 @@ const isEdit = project.slug === 'ekfedit';
     </div>
   </main>
 </Layout>
+
+<style>
+  .vela-heading .detail-metric span { color: #626268; }
+  @media (max-width: 960px) {
+    .vela-heading .button-row { gap: 8px; }
+    .vela-heading .button { padding-inline: 12px; font-size: 14px; gap: 6px; }
+  }
+  @media (max-width: 360px) {
+    .vela-heading .button { padding-inline: 8px; font-size: 13px; }
+  }
+</style>

@@ -68,28 +68,15 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   vela: {
-    context: '《星轨花盘》外圈的 120 个刻度遵循同一条排布规则。直接生成 SVG 时，模型要反复写出相似的标签和旋转角度。用 VELA（Vector Expression Language for Agents），模型只需写一次规则，编译器就能算出每个刻度的位置并生成对应的图形。',
-    actions: [
-      {
-        title: '面向模型的语法设计',
-        text: '保留 SVG 的元素名和文档树，用位置参数缩短常见图形的写法，用属性展开复用样式。计算部分沿用常见的 JavaScript 语法，并根据分词结果选择关键字。',
-      },
-      {
-        title: '在编译期生成几何与动画',
-        text: '实现支持函数、循环和递归的编译器。函数计算坐标，参数化宏生成图形节点。同一段程序可以通过调整参数增加曲线密度或关键帧数量，输出标准 SVG。',
-      },
-      {
-        title: '从渲染结果追溯到源码',
-        text: '为输出节点记录源码位置和宏调用链，按生成步骤导出 SVG 快照。检查器跟踪尚未解析的引用，便于定位缺失的渐变、裁剪路径或重复的 ID。',
-      },
-    ],
+    context: '我为大语言模型设计了矢量绘图语言 VELA（Vector Expression Language for Agents）。以 Orbit 为例，相机每转动一次，轨道的可见部分就会改变。我把几何关系和相机运动写进语言，让模型只描述一次场景，由编译器逐帧求解可见轮廓。',
+    actions: [],
     outcomes: [
       {
-        text: '把分形树的递归深度从 5 改到 7，花苞从 32 个增加到 128 个。编译后的 SVG 从 3,510 增至 14,521 个 Token，两份 VELA 源码均为 171 个 Token。',
-        link: { label: '查看分形树示例', href: 'https://github.com/baiyeweiguang/VELA/blob/main/examples/branches.vela' },
+        text: '将 Orbit 一周的采样数从 120 提高到 240，编译后的 SVG 从 121,246 增至 227,555 个 Token，两份可读版 VELA 源码均为 653 个 Token。',
+        link: { label: '查看示例与计数方法', href: 'https://github.com/baiyeweiguang/VELA#实际效果' },
       },
       {
-        text: '将 8 份已有 SVG 自动导入 VELA 并进行精确优化，用 o200k_base 统计的 Token 总数从 13,375 降至 10,777，减少 19.42%。',
+        text: '节省幅度取决于图形的重复结构。在另一组历史基准中，自动导入并优化 8 份已有 SVG 后，Token 总数从 13,375 降至 10,777，减少 19.42%。',
         link: { label: '查看逐例计数与渲染验证', href: 'https://github.com/baiyeweiguang/VELA/tree/main/benchmarks' },
       },
     ],

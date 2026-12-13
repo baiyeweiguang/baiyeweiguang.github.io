@@ -1,0 +1,149 @@
+---
+import { sitePath } from '../sitePath';
+
+const trees = [
+  { depth: 5, lines: 31, buds: 32, tokens: '3,510', svg: 'branches.svg' },
+  { depth: 7, lines: 127, buds: 128, tokens: '14,521', svg: 'branches7.svg' },
+];
+const repo = 'https://github.com/baiyeweiguang/VELA/blob/main';
+---
+
+<section id="language-design" aria-labelledby="design-heading">
+  <h2 id="design-heading">语言设计与执行语义</h2>
+  <article>
+    <div>
+      <h3>让模型沿用熟悉的 SVG 和 JavaScript 语法</h3>
+      <p>我保留了 SVG 的元素名和树结构，把圆心、半径等顺序固定的属性改为位置参数，颜色等可选样式仍按名称书写。模型可以直接写出渐变、滤镜和动画，也可以用 <code>...ink</code> 复用一组样式。</p>
+      <p>为复用模型已有的编程知识，我选取了 JavaScript 的一个子集，支持解构、数组方法和 <code>JSON.parse</code> 等操作。选关键字时也考虑了分词成本，<code>function</code>、<code>macro</code> 和 <code>return</code> 在 o200k_base 下单独编码都只占 1 个 Token。</p>
+      <div class="entry-links">
+        <a href={`${repo}/docs/model-guide.md`} target="_blank" rel="noopener noreferrer">查看给模型的语言指南</a>
+      </div>
+    </div>
+    <figure class="syntax">
+      <div class="sample"><span>VELA</span><span>12 Tokens</span></div>
+      <code>circle 20 20 8 fill=teal;</code>
+      <div class="sample"><span>SVG</span><span>19 Tokens</span></div>
+      <code>{'<circle cx="20" cy="20" r="8" fill="teal"/>'}</code>
+      <figcaption>
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="teal" /></svg>
+        两段代码绘制相同的圆，按 o200k_base 分别计数。
+      </figcaption>
+    </figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>函数返回数据，宏生成图形</h3>
+      <p>为了让同一棵树能换用不同的分叉算法，我把计算和绘图分开。<code>function</code> 返回数据，函数本身可以作为参数传递。<code>macro</code> 在调用位置生成 SVG 节点。两者都支持递归，循环和条件分支在编译期求值。</p>
+      <p>函数 <code>spread</code> 根据深度计算分叉角。宏 <code>branch</code> 接收这个函数，画出一段树枝，再向左右递归。把第一个参数从 5 改为 7，花苞从 32 个增加到 128 个，完整源码仍是 171 个 Token。</p>
+      <div class="entry-links">
+        <a href={`${repo}/examples/branches.vela`} target="_blank" rel="noopener noreferrer">查看分形树源码</a>
+      </div>
+    </div>
+    <div class="tree">
+      <div class="switch" role="group" aria-label="分形树递归深度" hidden>
+        {trees.map(({ depth }, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`tree-${depth}`}>{depth} 层</button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {trees.map(({ depth, lines, buds, tokens, svg }, i) => (
+          <figure id={`tree-${depth}`} hidden={i !== 0}>
+            <code>branch(<b>{depth}</b>,48,spread);</code>
+            <img src={sitePath(`/media/vela/${svg}`)} alt={`${depth} 层分形树，${lines} 条深青色树枝和 ${buds} 个橙色花苞`} width="240" height="180" />
+            <figcaption>
+              <span>{lines} 条树枝 · {buds} 个花苞</span>
+              <span>VELA 171 → SVG {tokens} Tokens</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div>
+      <h3>让随机生成的几何细节可以复现</h3>
+      <p>画山脊时，随机扰动让轮廓更自然，但重新采样会让倒影和山峰错位。我把 <code>Math.random()</code> 的取样放在编译期，并设计了 <code>!seed</code> 指令来重置随机序列。</p>
+      <p>《湖光》两次调用 <code>valley</code> 宏，每次都从 <code>!seed 42;</code> 开始。第二次只需翻转画面、换一组配色，就能让水中的轮廓与山脊逐点对应。</p>
+      <div class="entry-links">
+        <a href={`${repo}/examples/reflection.vela`} target="_blank" rel="noopener noreferrer">查看《湖光》源码</a>
+      </div>
+    </div>
+    <img class="lake" src={sitePath('/media/vela/reflection.svg')} alt="《湖光》中的三重山脊与水面倒影共用同一组随机起伏" loading="lazy" width="720" height="440" />
+  </article>
+
+  <article class="verification">
+    <div>
+      <h3>让 Agent 从画面追溯到源码</h3>
+      <p>一次宏调用可能展开成上百个节点。我把宏调用、绘图循环的单次迭代和完整的三维空间块分别作为快照的提交单位。只有整批成功，节点才会进入快照。编译器还记录每个节点的源码位置和宏调用链，让 Agent 能定位生成错误图形的那条规则。</p>
+    </div>
+    <div class="reference">
+      <h4>先引用，后定义</h4>
+      <p>如果图形先用了 <code>url(#sky)</code>，渐变稍后才定义，检查器会将引用暂记为待解析。文档结束时仍未找到定义，才报告缺失。</p>
+      <div class="entry-links">
+        <a href={`${repo}/docs/usage.md`} target="_blank" rel="noopener noreferrer">查看分步检查与快照用法</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  const depthSwitch = document.querySelector('#language-design .switch');
+  if (depthSwitch instanceof HTMLElement) {
+    const buttons = depthSwitch.querySelectorAll('button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const choice of buttons) {
+          const tree = document.getElementById(choice.getAttribute('aria-controls')!);
+          if (tree) tree.hidden = choice !== button;
+          choice.setAttribute('aria-pressed', String(choice === button));
+        }
+      });
+    }
+    depthSwitch.hidden = false;
+  }
+</script>
+
+<style>
+  section { margin-top: 56px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; line-height: 1.5; }
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 6%;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  p { margin-top: 10px; font-size: 16px; color: var(--text); }
+  code { font-family: var(--mono); font-size: .93em; color: #115963; }
+  figcaption { font-size: 14px; color: var(--text); }
+  .syntax, .tree, .lake { width: 100%; border-radius: 12px; }
+  .syntax { background: var(--bg); padding: 22px 24px; }
+  .sample { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .sample span + span { font-weight: 400; color: var(--text); }
+  .syntax code { display: block; margin: 6px 0 18px; font-size: 14px; }
+  .syntax figcaption { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .tree { position: relative; padding: 16px 18px; border: 1px solid var(--line); }
+  .tree img { width: min(100%, 288px); height: auto; margin: 0 auto; }
+  .tree code { display: block; font-size: 14px; line-height: 36px; }
+  .tree b { color: #ac3e19; }
+  .tree figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+  .switch { position: absolute; top: 16px; right: 18px; padding: 3px; border-radius: 20px; background: var(--bg); }
+  .switch button { min-width: 52px; line-height: 30px; font-size: 14px; border-radius: 20px; }
+  .switch button[aria-pressed=true] { background: #145764; color: white; }
+  .reference { padding-left: 22px; border-left: 2px solid #c3dbdf; }
+  .reference p { font-size: 15px; }
+  @media (max-width: 800px) {
+    article { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 0; }
+    .tree figcaption { justify-content: center; }
+  }
+  @media (max-width: 400px) {
+    .tree { padding: 12px; }
+    .tree code { font-size: 12px; }
+    .switch { top: 12px; right: 12px; }
+    .switch button { min-width: 44px; }
+  }
+</style>
