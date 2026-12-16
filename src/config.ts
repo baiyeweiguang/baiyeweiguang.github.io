@@ -17,13 +17,13 @@ export const siteConfig = {
       metric: '9 类', metricLabel: '可按需导出的渲染通道',
     },
     {
-      slug: 'vela', name: 'VELA', subtitle: '面向大模型的矢量绘图语言', category: 'agent', categoryLabel: '语言与编译器', date: '2026.12',
-      description: '我设计了 VELA 的语法与执行语义，让大模型用函数计算几何关系，用宏复用图形结构。0.3 版引入三维空间块，将相机运动、投影和遮挡关系编译为标准 SVG 动画。',
+      slug: 'vela', name: 'VELA', subtitle: '面向大模型的视觉绘图语言', category: 'agent', categoryLabel: '语言与编译器', date: '2026.12',
+      description: '我设计了 VELA 的语法与编译期语义，让大模型用函数和参数化宏描述图形。VELA 0.5 支持跨文件复用三维模型与音色，用同一份时间表驱动 SVG 动画和多轨音频。',
       image: '/media/vela/orbit.webp', imageAlt: 'VELA 生成的 Orbit 动画，金色轨道环绕青色正二十面体',
       link: 'https://github.com/baiyeweiguang/VELA',
-      keywords: ['LLM', '语言设计', '3D 投影', 'SVG'],
+      keywords: ['语言设计', 'SVG', '3D', '音画同步'],
       demoLabel: '看《湖心晚照》',
-      metric: '−99.46%', metricLabel: 'Orbit 源码 Token 数（相较编译后的 SVG）',
+      metric: '−93.04%', metricLabel: 'Orbit 源码 Token（对比直写 SVG）',
     },
     {
       slug: 'flowdiva', name: 'FlowDIVA', subtitle: '图像生成模型后训练算法', category: 'research', categoryLabel: '生成模型研究', date: '2026.05 — 2026.10',

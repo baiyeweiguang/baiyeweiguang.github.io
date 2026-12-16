@@ -68,22 +68,15 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   vela: {
-    context: 'VELA 是一门面向大语言模型的矢量绘图语言。模型用简短的程序描述图形结构和运动规律，编译器将程序转换成浏览器可直接渲染和播放的标准 SVG。重复的图形和连续的动画只需写一次规则，能减少生成路径坐标和关键帧的 Token 开销。',
+    context: 'VELA 是一门面向大语言模型的视觉绘图语言。模型用接近 JavaScript 的语法描述图形结构、三维场景和运动规律，编译器负责计算投影、遮挡和关键帧，输出浏览器可直接播放的标准 SVG。VELA 0.5 还支持用同一份程序编排多轨音频，可分轨导出 WAV，或生成音画同步的离线 HTML。',
     actions: [],
-    outcomes: [
-      {
-        text: '将 Orbit 一周的采样数从 120 提高到 240，编译后的 SVG 从 121,246 增至 227,555 个 Token，两份可读版 VELA 源码均为 653 个 Token。',
-        link: { label: '查看示例与计数方法', href: 'https://github.com/baiyeweiguang/VELA#实际效果' },
-      },
-      {
-        text: '节省幅度取决于图形的重复结构。在另一组历史基准中，自动导入并优化 8 份已有 SVG 后，Token 总数从 13,375 降至 10,777，减少 19.42%。',
-        link: { label: '查看逐例计数与渲染验证', href: 'https://github.com/baiyeweiguang/VELA/tree/main/benchmarks' },
-      },
-    ],
+    outcomes: [],
     resources: [
       { label: '模型生成指南', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/model-guide.md' },
-      { label: '语言规范', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/spec.md' },
-      { label: '编译器使用说明', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/usage.md' },
+      { label: '语言规范', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/spec_CN.md' },
+      { label: '编译与音画导出', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/usage_CN.md' },
+      { label: '三维计算后端', href: 'https://github.com/baiyeweiguang/VELA/blob/main/docs/native-3d_CN.md' },
+      { label: 'VELA Skill', href: 'https://github.com/baiyeweiguang/VELA/tree/main/skills/vela' },
     ],
   },
   flowdiva: {

@@ -2,171 +2,289 @@
 import { sitePath } from '../sitePath';
 
 interface Props { featured?: boolean }
+interface Example {
+  name: string;
+  title: string;
+  caption: string;
+  alt: string;
+  width: number;
+  height: number;
+  source?: string;
+  audio?: string;
+  still?: boolean;
+}
 const { featured = false } = Astro.props;
 const sourceRoot = 'https://github.com/baiyeweiguang/VELA/blob/main/examples';
-const orbit = {
-  name: 'orbit',
-  title: 'Orbit · 三维相机环绕',
+const orbit: Example = {
+  name: 'orbit', title: 'Orbit · 三维相机环绕',
   alt: '相机环绕正二十面体，两条金色轨道随视角变化被遮住或显现',
-  caption: '这段 8 秒的动画用 VELA 0.3 描述了一个正二十面体、两条圆形轨道和相机运动。编译器从 120 个视角计算投影、光照和遮挡。',
-  width: 720, height: 540, sourceTokens: 653, svgTokens: 121246, animated: true,
+  caption: '从 std:3d 导入 icosahedron，用一行代码生成正二十面体。相机在 8 秒内环绕一周，编译器从 120 个视角计算投影、光照和轨道遮挡。',
+  width: 720, height: 540,
 };
-const examples = [
-  {
-    name: 'west-lake',
-    title: '湖心晚照',
-    alt: '夕阳下的西湖湖心亭，乌篷船从前景掠过，亭中灯笼的倒影随水波起伏',
-    caption: '镜头在 24 秒内环绕西湖湖心亭一周，沿途采样 144 个视角。利用六角亭的对称性，程序只需计算 60° 范围内的亭身和屋檐，再重复播放这段投影动画。水中灯笼的倒影则根据波面的倾斜角度逐行计算，随涟漪明灭。',
-    width: 1200, height: 800, sourceTokens: 17312, svgTokens: 2495530, animated: true,
-  },
-  {
-    name: 'pelican',
-    title: '海风顺行',
-    alt: '白鹈鹕骑车经过海边的灯塔，红围巾随风飘动',
-    caption: '两条腿共用一个姿态函数。根据脚踏位置和腿长，编译器算出膝盖与脚踝的运动轨迹。',
-    width: 1200, height: 900, sourceTokens: 6998, svgTokens: 51912, animated: true,
-  },
-  {
-    name: 'astrolabe',
-    title: '星轨花盘',
-    alt: '星空中三层花瓣以不同速度旋转',
-    caption: '三层花盘共用一个宏。改变半径、花瓣数和转角，就能排布 252 条贝塞尔曲线。',
-    width: 640, height: 640, sourceTokens: 961, svgTokens: 20356, animated: true,
-  },
-  {
-    name: 'reflection',
-    title: '湖光',
-    alt: '三重山脊与水面的倒影共用同一组随机起伏',
-    caption: '山脊和倒影通过 !seed 指令共用同一个随机种子。绘制倒影时，程序重放随机序列，翻转轮廓并换色，山峰便与水中的倒影逐点对应。',
-    width: 720, height: 440, sourceTokens: 1074, svgTokens: 13339, animated: false,
-  },
+const pavilion: Example = {
+  name: 'west-lake', title: '湖心晚照',
+  alt: '夕阳下的西湖湖心亭，乌篷船从前景掠过，亭中灯笼的倒影随水波起伏',
+  caption: '镜头用 24 秒环绕西湖湖心亭一周，沿途采样 144 个视角。利用六角亭的对称性，程序只需计算 60° 范围内的亭身和屋檐。水声也取自画面中的涟漪，每次入水的时刻、力度和位置共同决定声音。',
+  width: 1200, height: 800, audio: '水声、弦乐与箫声 · 24 秒', source: 'audio/west-lake',
+};
+const groups: { id: string; title: string; works: Example[] }[] = [
+  { id: 'sound', title: '音画同步', works: [
+    {
+      name: 'bells', title: '夜风铃', source: 'modules/main',
+      alt: '五只铜风铃随旋律依次摆动，金色光环从发声的铃身向外扩散',
+      caption: '绘图模块与声音模块共用一份乐谱。每敲响一只风铃，对应的铃身就会摆动，光环从敲击处向外扩散。',
+      width: 800, height: 460, audio: '试听风铃 · 7 秒',
+    },
+    {
+      name: 'viaduct', title: '暮色山行', source: 'audio/viaduct',
+      alt: '暮色中的列车沿着弯曲的高架桥穿过群山',
+      caption: '车厢的朝向由两个车轮与轨道的接触点决定。车轮声和汽笛分轨合成，共用列车行进的节拍。',
+      width: 1200, height: 760, audio: '试听车轮与汽笛 · 约 14 秒',
+    },
+  ] },
+  { id: 'scenes', title: '三维场景', works: [
+    {
+      name: 'summit', title: '双峰索道',
+      alt: '红色与青色缆车在雪山前交会，先后经过索道支架',
+      caption: '车窗与标志贴在三维车厢表面。两辆缆车交会时，窗框、车身和索道支架按各自的空间位置相互遮挡。',
+      width: 960, height: 540,
+    },
+    {
+      name: 'crane-lantern', title: '月下鹤灯',
+      alt: '月夜湖边，一只青色蝴蝶绕着绘有丹顶鹤的灯笼飞行',
+      caption: 'UV 坐标把鹤纹贴到弯曲的灯面上。蝴蝶绕到背面时，编译器会裁去被灯笼挡住的部分。',
+      width: 960, height: 640,
+    },
+    {
+      name: 'moon-jelly', title: '月光水母', source: '3d/moon-jelly',
+      alt: '蓝紫色水母舒展伞盖，半透明的口腕在身后飘动',
+      caption: '用贝塞尔曲线勾勒伞盖，沿空间曲线生成触须。四条口腕像丝带一样扭转，投影后用半透明渐变表现交叠。',
+      width: 1280, height: 720,
+    },
+    {
+      name: 'twilight-beacon', title: '暮色灯塔', source: '3d/twilight-beacon',
+      alt: '暮色中灯塔的光束扫过海面，帆船随波起伏',
+      caption: '三维点光源与灯塔光束同步旋转。光束扫过海面时，塔顶栏杆的迎光面也依次亮起。',
+      width: 1200, height: 760,
+    },
+  ] },
+  { id: 'drawing', title: '二维绘图', works: [
+    {
+      name: 'pelican', title: '海风顺行',
+      alt: '白鹈鹕骑车经过海边的灯塔，红围巾随风飘动',
+      caption: '两条腿共用一个姿态函数。根据脚踏位置和腿长，编译器算出膝盖与脚踝的运动轨迹。',
+      width: 1200, height: 900,
+    },
+    {
+      name: 'astrolabe', title: '星轨花盘',
+      alt: '星空中三层花瓣以不同速度旋转',
+      caption: '三层花盘共用一个宏。改变半径、花瓣数和转角，就能排布 252 条贝塞尔曲线。',
+      width: 640, height: 640,
+    },
+    {
+      name: 'reflection', title: '湖光',
+      alt: '三重山脊与水面的倒影共用同一组随机起伏',
+      caption: '山脊和倒影共用随机种子。绘制倒影时重放随机序列，翻转轮廓并换色，山峰便与水中的倒影逐点对应。',
+      width: 720, height: 440, still: true,
+    },
+    {
+      name: 'dial', title: '仪表盘',
+      alt: '金色指针扫过圆盘，青色圆弧随指针同步伸缩',
+      caption: '指针旋转和圆弧伸缩共用一组关键帧与缓动曲线，在 240° 范围内同步往返。',
+      width: 360, height: 360,
+    },
+  ] },
+];
+const sections = [
+  { id: 'lead', title: '', works: [featured ? orbit : pavilion] },
+  ...(featured ? [] : groups),
 ];
 ---
 
 <div class:list={['examples', { featured }]}>
-  {(featured ? [orbit] : examples).map(example => {
-    const svg = sitePath(`/media/vela/${example.name}.svg`);
-    const isPavilion = example.name === 'west-lake';
-    const saving = (100 * (1 - example.sourceTokens / example.svgTokens)).toFixed(2);
-    return (
-      <figure class:list={{ pavilion: isPavilion }}>
-        {isPavilion ? (
-          <div class="preview">
-            <img src={sitePath('/media/vela/west-lake.webp')} width={example.width} height={example.height} alt={example.alt} loading="lazy" />
-            <object id={example.name} data-src={svg} type="image/svg+xml" width={example.width} height={example.height}
-              aria-label={example.alt} role="img"></object>
-          </div>
-        ) : example.animated ? (
-          <object id={example.name} data={svg} type="image/svg+xml" width={example.width} height={example.height}
-            aria-label={example.alt} role="img">
-            <img src={svg} alt={example.alt} />
-          </object>
-        ) : (
-          <img class="lake" src={svg} width={example.width} height={example.height} loading="lazy" alt={example.alt} />
-        )}
-        <figcaption>
-          <div class="caption-heading">
-            {featured ? <h2>{example.title}</h2> : <h3>{example.title}</h3>}
-            {example.animated && <button type="button" class="text-link" aria-controls={example.name} hidden>暂停动画</button>}
-          </div>
-          <p>{example.caption}</p>
-          <p class="counts">
-            <span>VELA {example.sourceTokens.toLocaleString('en-US')} · SVG {example.svgTokens.toLocaleString('en-US')} Tokens</span>
-            <strong>节省 {saving}%</strong>
-          </p>
-          <div class="entry-links">
-            <a href={`${sourceRoot}/${example.name}.vela`} target="_blank" rel="noopener noreferrer">查看 VELA 源码</a>
-            <a href={svg} target="_blank" rel="noopener">打开 SVG</a>
-          </div>
-        </figcaption>
-      </figure>
-    );
-  })}
+  {sections.map(({ id, title, works }, index) => (
+    <>
+      {index === 1 && (
+        <div class="categories" role="group" aria-label="作品分类" hidden>
+          {groups.map(group => (
+            <button type="button" aria-pressed={group === groups[0] ? 'true' : 'false'} aria-controls={'vela-' + group.id}>{group.title}</button>
+          ))}
+        </div>
+      )}
+      <div class:list={{ collection: index > 0 }} id={title ? 'vela-' + id : undefined} aria-label={title || undefined} role={title ? 'group' : undefined}>
+        {works.map(work => {
+          const svg = sitePath('/media/vela/' + work.name + '.svg');
+          const isPavilion = work.name === 'west-lake';
+          return (
+            <figure class:list={{ pavilion: isPavilion }} style={'--ratio:' + work.width / work.height}>
+              <div class="preview">
+                {isPavilion && <img class="poster" src={sitePath('/media/vela/west-lake.webp')} width={work.width} height={work.height} alt={work.alt} loading="lazy" />}
+                {work.still ? (
+                  <img src={svg} width={work.width} height={work.height} loading="lazy" alt={work.alt} />
+                ) : (
+                  <object id={work.name} data={featured ? svg : undefined} data-src={svg} type="image/svg+xml" width={work.width} height={work.height}
+                    aria-label={work.alt} role="img"></object>
+                )}
+                {!featured && !isPavilion && !work.still && <noscript><img src={svg} width={work.width} height={work.height} alt={work.alt} loading="lazy" /></noscript>}
+              </div>
+              <figcaption>
+                <div class="caption-heading">
+                  {featured ? <h2>{work.title}</h2> : <h3>{work.title}</h3>}
+                  {!work.still && (!work.audio || isPavilion) &&
+                    <button type="button" class="text-link" aria-controls={work.name} hidden>暂停动画</button>}
+                </div>
+                <p>{work.caption}</p>
+                {featured && <a class="comparison text-link" href="#results">426 个 Token · 查看与直写 SVG 的对比</a>}
+                {work.audio && (
+                  <div class="player">
+                    <span>{work.audio}</span>
+                    <audio controls preload="none" aria-label={work.title + '有声演示'} src={sitePath('/media/vela/' + work.name + '.wav')}></audio>
+                  </div>
+                )}
+                <div class="entry-links">
+                  <a href={sourceRoot + '/' + (work.source || work.name) + '.vela'} target="_blank" rel="noopener noreferrer">查看 VELA 源码</a>
+                  <a href={svg} target="_blank" rel="noopener">打开 SVG</a>
+                </div>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </>
+  ))}
 </div>
 
 <script>
+  const choices = document.querySelector<HTMLElement>('.categories');
+  if (choices) {
+    const buttons = choices.querySelectorAll('button');
+    const select = (selected: HTMLButtonElement) => {
+      for (const button of buttons) {
+        const group = document.getElementById(button.getAttribute('aria-controls')!);
+        if (!group) continue;
+        if (button !== selected) group.querySelectorAll('audio').forEach(audio => audio.pause());
+        group.hidden = button !== selected;
+        button.setAttribute('aria-pressed', String(button === selected));
+      }
+    };
+    buttons.forEach(button => button.addEventListener('click', () => select(button)));
+    select(buttons[0]);
+    choices.hidden = false;
+  }
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const players = document.querySelectorAll<HTMLAudioElement>('.examples audio');
   for (const figure of document.querySelectorAll('.examples figure')) {
     const animation = figure.querySelector('object');
-    const button = figure.querySelector('button');
-    if (!animation || !button) continue;
+    if (!animation) continue;
+    const toggle = figure.querySelector('button');
+    const audio = figure.querySelector('audio');
+    let silent = !!toggle && !reducedMotion.matches;
+    let visible = false;
+    const svg = () => animation.contentDocument?.querySelector('svg');
 
-    let paused = reducedMotion.matches;
-    let nearby = true;
-    const updatePlayback = () => {
-      const svg = animation.contentDocument?.querySelector('svg');
-      if (!svg) return;
-      if (paused || !nearby) svg.pauseAnimations();
-      else svg.unpauseAnimations();
-      button.textContent = paused ? '播放动画' : '暂停动画';
+    const update = () => {
+      const scene = svg();
+      if (!scene) return;
+      if (visible && (silent || (audio && !audio.paused && audio.readyState >= 3))) {
+        scene.unpauseAnimations();
+      } else {
+        scene.pauseAnimations();
+      }
+      if (toggle) {
+        toggle.hidden = !!audio && !audio.paused;
+        toggle.textContent = silent ? '暂停动画' : audio ? '静音播放' : '播放动画';
+      }
     };
-    const connectPlayback = () => {
-      const svg = animation.contentDocument?.querySelector('svg');
-      if (!svg) return;
+    // Let the browser run SMIL at native speed. Correct the clock on seek, buffering or drift.
+    const sync = () => {
+      const scene = svg();
+      if (scene && audio && !silent) scene.setCurrentTime(audio.currentTime);
+      update();
+    };
+    if (toggle) {
+      toggle.onclick = () => {
+        silent = !silent;
+        update();
+      };
+    }
+    if (audio) {
+      audio.addEventListener('play', () => {
+        for (const other of players) if (other !== audio) other.pause();
+        silent = false;
+        sync();
+      });
+      audio.addEventListener('seeking', () => { silent = false; sync(); });
+      for (const event of ['playing', 'pause', 'seeked', 'waiting', 'ended']) audio.addEventListener(event, sync);
+      audio.addEventListener('timeupdate', () => {
+        const scene = svg();
+        if (scene && !audio.paused && Math.abs(scene.getCurrentTime() - audio.currentTime) > .09) sync();
+      });
+    }
+    const ready = () => {
+      if (!svg()) return;
       animation.classList.add('ready');
       animation.previousElementSibling?.setAttribute('aria-hidden', 'true');
-      button.onclick = () => {
-        paused = !paused;
-        updatePlayback();
-      };
-      updatePlayback();
-      button.hidden = false;
+      sync();
     };
-    animation.addEventListener('load', connectPlayback);
-    const source = animation.dataset.src;
-    if (source && 'IntersectionObserver' in window) {
-      // Defer the large pavilion SVG and stop its timeline when it is off screen.
-      const observer = new IntersectionObserver(([entry]) => {
-        nearby = entry.isIntersecting;
-        if (nearby && !animation.hasAttribute('data')) animation.data = source;
-        updatePlayback();
-      }, { rootMargin: '240px 0px' });
-      observer.observe(animation);
-    } else if (source) {
-      animation.data = source;
+    animation.addEventListener('load', ready);
+    const show = (shown: boolean) => {
+      visible = shown;
+      if (!shown) audio?.pause();
+      if (shown && !animation.hasAttribute('data')) animation.data = animation.dataset.src!;
+      update();
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => show(entry.isIntersecting), { rootMargin: '120px 0px' }).observe(figure);
     } else {
-      connectPlayback();
+      show(true);
     }
+    ready();
   }
 </script>
 
 <style>
-  .examples:not(.featured) {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4.91fr);
-    gap: 28px;
-    margin-top: 20px;
+  .examples:not(.featured) { margin-top: 20px; }
+  .categories {
+    display: flex;
+    background: var(--bg);
+    border-radius: 24px;
+    padding: 4px;
+    margin: 38px auto 24px;
+    max-width: 376px;
   }
-  figure, figcaption { display: flex; flex-direction: column; }
+  button { background: none; border: 0; padding: 0; font-size: 14px; }
+  .categories button { flex: 1; min-height: 36px; color: var(--ink); border-radius: 22px; }
+  .categories [aria-pressed=true] { color: white; background: #145764; }
+  .collection { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 32px; }
+  #vela-drawing { grid-template-columns: minmax(0,1.44fr) minmax(0,1fr); }
+  figure, figcaption { display: flex; flex-direction: column; min-width: 0; }
   .pavilion {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     gap: 36px;
     align-items: center;
-    margin-bottom: 8px;
   }
-  .preview { position: relative; aspect-ratio: 3 / 2; }
-  .preview object { position: absolute; inset: 0; height: 100%; opacity: 0; }
-  .preview object.ready { opacity: 1; }
+  .preview { position: relative; aspect-ratio: var(--ratio); width: 100%; margin-top: auto; }
+  object, img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 12px; overflow: hidden; }
+  .poster + object { opacity: 0; }
+  .poster + object.ready { opacity: 1; }
+  figcaption { color: var(--text); font-size: 15px; line-height: 1.7; }
+  .caption-heading { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 12px 0 4px; }
+  h2, h3 { font-size: 18px; color: var(--ink); }
   .pavilion .caption-heading { margin: 0 0 10px; }
   .pavilion h3 { font-size: 21px; }
   .pavilion p { line-height: 1.85; }
-  figcaption { flex: 1; color: var(--text); font-size: 15px; line-height: 1.7; }
-  object, img { width: 100%; height: auto; display: block; border-radius: 12px; overflow: hidden; }
-  .caption-heading { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 12px 0 4px; }
-  h2, h3 { font-size: 18px; color: var(--ink); }
-  button { font-size: 14px; padding: 4px 0 4px 10px; }
-  strong { color: var(--ink); }
-  .counts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: auto; padding-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
-  .examples:not(.featured) .counts { flex-direction: column; }
-  .entry-links { margin-top: 4px; }
+  .comparison, .player { font-size: 14px; margin-top: 12px; }
+  .comparison { white-space: normal; }
+  .player span { color: #115963; font-weight: 500; }
+  audio { display: block; margin-top: 6px; height: 40px; width: 100%; }
+  .entry-links { margin-top: 6px; }
   @media (max-width: 960px) {
-    .examples:not(.featured) { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
     .pavilion { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    figure:last-child { grid-column: 1 / -1; }
   }
-  @media (max-width: 640px) {
-    .examples:not(.featured) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 680px) {
+    .collection, #vela-drawing { grid-template-columns: minmax(0, 1fr); }
+    .categories { margin-top: 26px; }
   }
 </style>
