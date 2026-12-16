@@ -1,21 +1,13 @@
 export const siteConfig = {
   name: '邹承甫',
-  title: '生成模型算法、Agent开发、机器人系统',
+  title: '生成模型算法、Agent开发、Code2Games',
+  slogan: 'AI for creativity',
   description: '邹承甫的个人主页。西安交通大学软件工程硕士，关注 Diffusion / Flow 后训练、图像编辑与 Coding Agent 系统。',
   accentColor: '#0066cc',
   social: { email: 'chengfuzou@outlook.com', github: 'https://github.com/baiyeweiguang' },
   resume: '/files/chengfu-zou-resume.pdf',
   aboutMe: '我是西安交通大学软件工程专业在读硕士，28届毕业。在校研究方向为 Diffusion / Flow 模型的应用与训练。具有Agent开发经验，近期在关注代码驱动的世界模型。本科期间连续参加RoboMaster、智能车等竞赛，并获得全国一、二等奖若干。',
   projects: [
-    {
-      slug: 'worldsplice', name: 'WorldSplice', subtitle: '面向可交互 3D 世界的 Coding Agent 系统', category: 'agent', categoryLabel: 'Agent 系统', date: '2026.11',
-      description: '我基于 Pi 和 Three.js 搭建了 WorldSplice。给它一段参考视频，或告诉它想去的地点和路线，Agent 就能根据画面建模或自行查找资料，创建可漫游的 3D 世界。用户可以在试玩时继续修改场景，并导出与玩家视角对齐的渲染数据。',
-      image: '/media/worldsplice/proxy-rendered.webp', imageAlt: '从提示词到可编辑的 3D 世界、多路 Proxy 和 AI 单帧重渲染的对比图',
-      link: 'https://github.com/baiyeweiguang/WorldSplice',
-      keywords: ['Coding Agent', '3D 世界编辑', 'G-buffer'],
-      demoLabel: '看 3 个演示',
-      metric: '9 类', metricLabel: '可按需导出的渲染通道',
-    },
     {
       slug: 'vela', name: 'VELA', subtitle: '面向大模型的视觉绘图语言', category: 'agent', categoryLabel: '语言与编译器', date: '2026.12',
       description: '我主导 VELA 的核心特性规划和语法设计，负责项目架构与技术选型。VELA 0.5 让大模型用一份程序描述二维图形、三维场景和多轨音频，导出标准 SVG 或音画同步的 HTML。',
@@ -24,6 +16,15 @@ export const siteConfig = {
       keywords: ['语言设计', 'SVG', '3D', '音画同步'],
       demoLabel: '看《湖心晚照》',
       metric: '−93.11%', metricLabel: 'Orbit 源码 Token（对比直写 SVG）',
+    },
+    {
+      slug: 'worldsplice', name: 'WorldSplice', subtitle: '面向可交互 3D 世界的 Coding Agent 系统', category: 'agent', categoryLabel: 'Agent 系统', date: '2026.11',
+      description: '我基于 Pi 和 Three.js 搭建了 WorldSplice。给它一段参考视频，或告诉它想去的地点和路线，Agent 就能根据画面建模或自行查找资料，创建可漫游的 3D 世界。用户可以在试玩时继续修改场景，并导出与玩家视角对齐的渲染数据。',
+      image: '/media/worldsplice/proxy-rendered.webp', imageAlt: '从提示词到可编辑的 3D 世界、多路 Proxy 和 AI 单帧重渲染的对比图',
+      link: 'https://github.com/baiyeweiguang/WorldSplice',
+      keywords: ['Coding Agent', '3D 世界编辑', 'G-buffer'],
+      demoLabel: '看 3 个演示',
+      metric: '9 类', metricLabel: '可按需导出的渲染通道',
     },
     {
       slug: 'flowdiva', name: 'FlowDIVA', subtitle: '图像生成模型后训练算法', category: 'research', categoryLabel: '生成模型研究', date: '2026.05 — 2026.10',
