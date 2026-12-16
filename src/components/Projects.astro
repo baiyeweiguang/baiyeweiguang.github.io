@@ -12,7 +12,7 @@ import PortfolioSection from './PortfolioSection.astro';
       return (
         <li class:list={['project-entry', { 'project-entry-text': !project.image }]}>
           {project.image && (
-            <a class="project-thumbnail" href={path} aria-label={`查看 ${project.name} 项目`}>
+            <a class:list={['project-thumbnail', { 'vela-cover': project.slug === 'vela' }]} href={path} aria-label={`查看 ${project.name} 项目`}>
               <img src={sitePath(project.image)} alt={project.imageAlt} loading="lazy" decoding="async" />
             </a>
           )}
@@ -33,6 +33,7 @@ import PortfolioSection from './PortfolioSection.astro';
               {project.demoLabel && (
                 <a href={`${path}#project-demo`}><Icon name="play" size={15} />{project.demoLabel}</a>
               )}
+              {project.slug === 'vela' && <a href={`${path}#vela-lab`}><Icon name="code" size={16} />代码与效果</a>}
               {project.slug === 'worldsplice' && <a href={`${path}#architecture`}>技术架构</a>}
               {project.link && (
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
@@ -46,3 +47,8 @@ import PortfolioSection from './PortfolioSection.astro';
     })}
   </ul>
 </PortfolioSection>
+
+<style>
+  .project-thumbnail.vela-cover { padding: 0; background: #091834; }
+  .project-thumbnail.vela-cover img { object-fit: cover; object-position: 54% center; }
+</style>

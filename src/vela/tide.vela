@@ -1,0 +1,16 @@
+!vela 0.5;
+const delay = 0.6;
+const {sin, PI} = Math;
+svg "-160 -160 320 320" {
+  rect -160 -160 320 320 fill=#082e42;
+  !timeline dur=4s samples=40 repeatCount=indefinite {
+    for (let i=-10; i<=10; i++) {
+      for (let j=-4; j<=4; j++) {
+        const wave = t=>sin(2*PI*t + i*delay + j*.45);
+        circle $(13*i) 0 5 fill=$(`hsl(${85-19*j},94%,68%)`){
+          animate cy values=$(t=>j*16+65*wave(t));
+        }
+      }
+    }
+  }
+}

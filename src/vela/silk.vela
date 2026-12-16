@@ -1,0 +1,14 @@
+!vela 0.5;
+const waves = 5;
+const {sin, cos, PI} = Math;
+svg "-160 -160 320 320" fill=none {
+  rect -160 -160 320 320 fill=#101438;
+  for (let i=0; i<72; i++) {
+    const u = i/71, a = 2*PI*u;
+    const hue = 175 + 170*u;
+    ellipse 0 0 140 $(32+22*sin(waves*a))
+      transform=$(`rotate(${180*u})`)
+      stroke=$(`hsl(${hue},98%,70%)`)
+      stroke-width=1.2 opacity=.85;
+  }
+}

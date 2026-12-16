@@ -1,0 +1,14 @@
+!vela 0.5;
+const angle = 137.5;
+const n = 500;
+const colors = ["#145", "#177", "#2a9", "#f64", "#fb3"];
+svg "-160 -160 320 320" stroke=white stroke-width=.8 {
+  for (let i=n-1; i>=0; i--) {
+    const t = i/n;
+    const r = 110*Math.sqrt(t);
+    const s = 6*t**6;
+    const ink = colors[Math.floor(5*t*t)];
+    ellipse $r 0 $(4+6*s) $(4+s) fill=$ink
+      transform=$(`rotate(${i*angle})`);
+  }
+}

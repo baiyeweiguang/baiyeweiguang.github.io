@@ -15,6 +15,12 @@ interface Example {
 }
 const { featured = false } = Astro.props;
 const sourceRoot = 'https://github.com/baiyeweiguang/VELA/blob/main/examples';
+const jelly: Example = {
+  name: 'moon-jelly', title: '月光水母', source: '3d/moon-jelly',
+  alt: '蓝紫色水母舒展伞盖，半透明的口腕在身后飘动',
+  caption: '用贝塞尔曲线勾勒伞盖，沿空间曲线生成触须。四条口腕像丝带一样扭转，投影后用半透明渐变表现交叠。',
+  width: 1280, height: 720,
+};
 const orbit: Example = {
   name: 'orbit', title: 'Orbit · 三维相机环绕',
   alt: '相机环绕正二十面体，两条金色轨道随视角变化被遮住或显现',
@@ -41,6 +47,18 @@ const groups: { id: string; title: string; works: Example[] }[] = [
       caption: '车厢的朝向由两个车轮与轨道的接触点决定。车轮声和汽笛分轨合成，共用列车行进的节拍。',
       width: 1200, height: 760, audio: '试听车轮与汽笛 · 约 14 秒',
     },
+    {
+      name: 'orbit-music', title: '星轨八音盒',
+      alt: '星盘上十六颗金色音符按指针转动的次序发光，中央是一弯新月',
+      caption: '音符离圆心越远，音高就越高。指针每转过一格，就奏响一颗星，光晕随琴声一起消退。',
+      width: 900, height: 480, audio: '试听星盘旋律 · 约 7 秒',
+    },
+    {
+      name: 'star-chimes', title: '星铃', source: 'audio/chimes',
+      alt: '五颗金色星铃分别悬在不同的高度，音符响起时光圈依次扩大',
+      caption: '五颗星铃共用一条包络曲线，同时控制音量与光圈大小。戴上耳机，还能听到各颗星铃在画面中的左右位置。',
+      width: 512, height: 260, audio: '试听立体声星铃 · 约 2 秒',
+    },
   ] },
   { id: 'scenes', title: '三维场景', works: [
     {
@@ -55,12 +73,7 @@ const groups: { id: string; title: string; works: Example[] }[] = [
       caption: 'UV 坐标把鹤纹贴到弯曲的灯面上。蝴蝶绕到背面时，编译器会裁去被灯笼挡住的部分。',
       width: 960, height: 640,
     },
-    {
-      name: 'moon-jelly', title: '月光水母', source: '3d/moon-jelly',
-      alt: '蓝紫色水母舒展伞盖，半透明的口腕在身后飘动',
-      caption: '用贝塞尔曲线勾勒伞盖，沿空间曲线生成触须。四条口腕像丝带一样扭转，投影后用半透明渐变表现交叠。',
-      width: 1280, height: 720,
-    },
+    orbit,
     {
       name: 'twilight-beacon', title: '暮色灯塔', source: '3d/twilight-beacon',
       alt: '暮色中灯塔的光束扫过海面，帆船随波起伏',
@@ -96,7 +109,7 @@ const groups: { id: string; title: string; works: Example[] }[] = [
   ] },
 ];
 const sections = [
-  { id: 'lead', title: '', works: [featured ? orbit : pavilion] },
+  { id: 'lead', title: '', works: [featured ? jelly : pavilion] },
   ...(featured ? [] : groups),
 ];
 ---
@@ -114,11 +127,14 @@ const sections = [
       <div class:list={{ collection: index > 0 }} id={title ? 'vela-' + id : undefined} aria-label={title || undefined} role={title ? 'group' : undefined}>
         {works.map(work => {
           const svg = sitePath('/media/vela/' + work.name + '.svg');
+          const source = work.name === 'orbit-music'
+            ? 'https://github.com/baiyeweiguang/baiyeweiguang.github.io/blob/main/public/media/vela/orbit-music.vela'
+            : sourceRoot + '/' + (work.source || work.name) + '.vela';
           const isPavilion = work.name === 'west-lake';
           return (
             <figure class:list={{ pavilion: isPavilion }} style={'--ratio:' + work.width / work.height}>
               <div class="preview">
-                {isPavilion && <img class="poster" src={sitePath('/media/vela/west-lake.webp')} width={work.width} height={work.height} alt={work.alt} loading="lazy" />}
+                {(featured || isPavilion) && <img class="poster" src={sitePath('/media/vela/' + work.name + '.webp')} width={work.width} height={work.height} alt={work.alt} loading={featured ? 'eager' : 'lazy'} />}
                 {work.still ? (
                   <img src={svg} width={work.width} height={work.height} loading="lazy" alt={work.alt} />
                 ) : (
@@ -134,7 +150,8 @@ const sections = [
                     <button type="button" class="text-link" aria-controls={work.name} hidden>暂停动画</button>}
                 </div>
                 <p>{work.caption}</p>
-                {featured && <a class="comparison text-link" href="#results">426 个 Token · 查看与直写 SVG 的对比</a>}
+                {featured && <a class="comparison text-link" href="#vela-lab">改一行 VELA 代码，看看图形怎么变 →</a>}
+                {work === orbit && <a class="comparison text-link" href="#results">422 个 Token · 查看与直写 SVG 的对比</a>}
                 {work.audio && (
                   <div class="player">
                     <span>{work.audio}</span>
@@ -142,7 +159,7 @@ const sections = [
                   </div>
                 )}
                 <div class="entry-links">
-                  <a href={sourceRoot + '/' + (work.source || work.name) + '.vela'} target="_blank" rel="noopener noreferrer">查看 VELA 源码</a>
+                  <a href={source} target="_blank" rel="noopener noreferrer">查看 VELA 源码</a>
                   <a href={svg} target="_blank" rel="noopener">打开 SVG</a>
                 </div>
               </figcaption>

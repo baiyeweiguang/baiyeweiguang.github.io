@@ -1,0 +1,20 @@
+!vela 0.5;
+import {sweep} from "std:3d";
+const twists = 5;
+const {sin, cos, PI} = Math;
+const path = Array.from({length:120}, (_,i)=>{
+  const t = i*PI/60, r = 2 + cos(t*twists);
+  return [r*cos(2*t), r*sin(2*t), sin(t*twists)];
+});
+path.push(path[0]);
+const lamp = (direction,color) =>
+  ({type:"directional",direction,color});
+const lights = [lamp([-4,5,4],"#66fffb"),
+                lamp([4,-1,2],"#ff85b5")];
+svg "0 0 320 320" shape-rendering=crispEdges {
+  !space3d eye="0 0 10" mode=ortho fx=44 fy=44
+           lights=$lights {
+    mesh ...(sweep(.35,path,12)) fill=#d4abed
+      material=$({specular:.5,emissive:"#181437"});
+  }
+}

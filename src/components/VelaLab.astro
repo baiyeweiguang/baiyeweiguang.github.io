@@ -1,0 +1,324 @@
+---
+import { sitePath } from '../sitePath';
+import Icon from './Icon.astro';
+import sunflower from '../vela/sunflower.vela?raw';
+import silk from '../vela/silk.vela?raw';
+import knot from '../vela/knot.vela?raw';
+import tide from '../vela/tide.vela?raw';
+
+// Each preset corresponds to a complete VELA 0.5 source and its -O1 SVG.
+// Values are [parameter, o200k_base source tokens, o200k_base output tokens].
+interface Study {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  source: string;
+  param: string;
+  presets: [number, number, number][];
+  unit?: string;
+}
+const studies: Study[] = [
+  {
+    id: 'sunflower', label: '向日葵', title: '用 500 个椭圆画向日葵',
+    description: '每画一个椭圆就转过固定角度。把这个角度调大或调小 0.5°，花盘上的螺旋就会重新排列。',
+    source: sunflower, param: 'angle', unit: '°',
+    presets: [[137,149,24096], [137.5,151,24596], [138,149,24096]],
+  },
+  {
+    id: 'silk', label: '霓虹光丝', title: '让 72 条椭圆交织成光丝',
+    description: '每条椭圆都转过相同的角度，短轴随正弦波伸缩。改变波数，观察光丝在圆心附近的交叠。',
+    source: silk, param: 'waves',
+    presets: [[3,151,4703], [5,151,4702], [8,151,4703]],
+  },
+  {
+    id: 'knot', label: '三维纽结', title: '沿空间曲线绕出三维纽结',
+    description: '让一根圆管沿闭合曲线绕行。改变它绕过环面截面的圈数，观察管线的交叉与遮挡。',
+    source: knot, param: 'twists',
+    presets: [[3,233,56118], [5,233,51102], [7,233,54348]],
+  },
+  {
+    id: 'tide', label: '波浪点阵', title: '用一条时间轴驱动 189 个圆点',
+    description: '每个圆点都沿竖直方向做相同周期的运动。增大相邻列的相位差，画面里的波峰就会变得更密。',
+    source: tide, param: 'delay',
+    presets: [[.2,171,71239], [.6,171,71248], [1.2,171,71273]],
+  },
+];
+const format = (n: number) => n.toLocaleString('en-US');
+const url = (id: string, value: number) => sitePath('/media/vela/lab/' + id + '-' + value + '.svg');
+
+// Highlight the small set of tokens used in these examples. Astro escapes the text.
+function highlight(line: string, marked: boolean) {
+  const parts = line.split(/("[^"]*"|`[^`]*`|#[a-f\d]+|!\w+|\b(?:const|let|for|import|from|return|Math|Array|svg|ellipse|circle|mesh|rect|animate|white)\b|\d*\.\d+|\d+|\$)/gi);
+  return parts.map((text, i) => {
+    const tone = i % 2 === 0 ? '' : /^["`#]|^white$/.test(text) ? 'string'
+      : /^[\d.]/.test(text) ? 'number' : /^(Math|Array|\$)$/.test(text) ? 'symbol'
+      : /^(svg|ellipse|circle|mesh|rect|animate)$/.test(text) ? 'shape' : 'keyword';
+    const safe = text.replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const param = marked && tone === 'number' ? ' data-value' : '';
+    return tone ? `<span class="${tone}"${param}>${safe}</span>` : safe;
+  }).join('');
+}
+---
+
+<section id="vela-lab" aria-label="VELA 代码与绘图效果">
+  <div class="picker" role="group" aria-label="选择代码示例" hidden>
+    {studies.map((s, i) => (
+      <button type="button" aria-controls={'study-' + s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
+    ))}
+  </div>
+  {studies.map(({ id, title, label, description, source, param, presets, unit = '' }, index) => {
+    const value = presets[1][0];
+    const lines = source.trimEnd().split('\n');
+    const marked = lines.findIndex(line => line.startsWith('const ' + param + ' = '));
+    const animated = id === 'tide';
+    const selected = url(id, value);
+    return (
+      <article id={'study-' + id} data-study={id} hidden={index > 0} aria-label={title}>
+        <h2>{title}</h2>
+        <p>{description}</p>
+        <div class="spread">
+          <div class="editor">
+            <div class="bar">
+              <i aria-hidden="true"></i>
+              <span>{id}.vela</span>
+              <button type="button" class="copy" aria-live="polite"><Icon name="copy" size={16} /><span>复制代码</span></button>
+            </div>
+            <pre tabindex="0" aria-label={label + ' VELA 源码'}><code>{lines.map((line, i) => (
+              <span class:list={['line', { marked: i === marked }]} data-line={i+1} set:html={highlight(line, i === marked) + '\n'} />
+            ))}</code></pre>
+            <div class="numbers" aria-live="polite" aria-atomic="true">
+              <div><strong data-input>{format(presets[1][1])}</strong> VELA Tokens</div>
+              <svg width="37" height="16" viewBox="0 0 37 16" fill="none" aria-hidden="true"><path d="M1 8h34M28 1l7 7-7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
+              <div><strong data-output>{format(presets[1][2])}</strong> SVG Tokens</div>
+            </div>
+          </div>
+          <div class="result">
+            <div class="result-bar">
+              <span>编译结果</span>
+              {animated && <button type="button" class="toggle">暂停动画</button>}
+              <a href={selected} target="_blank" rel="noopener">打开 SVG ↗</a>
+            </div>
+            <div class="display">
+              {animated ? (
+                <object data-src={selected} role="img" type="image/svg+xml" aria-label={label + '动画'}></object>
+              ) : (
+                <img src={selected} alt={label + '，' + param + ' = ' + value + unit} width="320" height="320" loading="lazy" />
+              )}
+            </div>
+            <div class="variants" role="group" aria-label={'切换第 ' + (marked+1) + ' 行的 ' + param} data-param={param}>
+              {presets.map(([v, input, output], i) => (
+                <div class="variant">
+                  {animated ? (
+                    <object data-src={url(id,v)} aria-hidden="true" tabindex="-1" type="image/svg+xml"></object>
+                  ) : (
+                    <img src={url(id,v)} width="90" height="90" alt="" loading="lazy" />
+                  )}
+                  <button type="button" aria-pressed={i === 1 ? 'true' : 'false'} aria-label={param + ' = ' + v + unit}
+                    data-v={v} data-input={format(input)} data-output={format(output)} data-svg={url(id,v)}>
+                    {v}{unit}
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div class="hint">点选图案，切换第 {marked+1} 行的 <code>{param}</code></div>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+  <div class="note">
+    <p>按 <code>o200k_base</code> 统计完整源码和编译后的 SVG（VELA 0.5，<code>-O1</code>）。</p>
+    <a href="#results">与模型直写 SVG 对比 <Icon name="chevron" size={14} /></a>
+  </div>
+</section>
+
+<script>
+  const lab = document.querySelector<HTMLElement>('#vela-lab')!;
+  const chooser = lab.querySelector<HTMLElement>('.picker')!;
+  const samples = chooser.querySelectorAll('button');
+  const tide = lab.querySelector<HTMLElement>('#study-tide')!;
+  const motion = tide.querySelector<HTMLButtonElement>('.toggle')!;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let nearby = false;
+
+  function updateTide() {
+    const visible = nearby && !tide.hidden;
+    motion.textContent = paused ? '播放动画' : '暂停动画';
+    for (const frame of tide.querySelectorAll('object')) {
+      if (visible && !frame.hasAttribute('data')) frame.data = frame.dataset.src!;
+      const svg = frame.contentDocument?.querySelector('svg');
+      if (!svg) continue;
+      if (visible && !paused && frame.closest('.display')) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }
+  }
+  for (const obj of tide.querySelectorAll('object')) {
+    obj.addEventListener('load', () => {
+      obj.contentDocument?.querySelector('svg')?.setCurrentTime(0);
+      updateTide();
+    });
+  }
+  motion.onclick = () => { paused = !paused; updateTide(); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      updateTide();
+    }).observe(tide);
+  } else nearby = true;
+
+  for (const sample of samples) {
+    sample.onclick = () => {
+      for (const item of samples) {
+        item.setAttribute('aria-pressed', String(item === sample));
+        document.getElementById(item.getAttribute('aria-controls')!)!.hidden = item !== sample;
+      }
+      updateTide();
+    };
+  }
+  chooser.hidden = false;
+
+  for (const article of lab.querySelectorAll('article')) {
+    const choices = article.querySelectorAll<HTMLButtonElement>('.variant button');
+    const pre = article.querySelector('pre')!;
+    const copy = article.querySelector<HTMLButtonElement>('.copy')!;
+    const label = copy.querySelector('span')!;
+    let timer: number;
+    function resetCopy() {
+      window.clearTimeout(timer);
+      label.textContent = '复制代码';
+    }
+    copy.onclick = async () => {
+      resetCopy();
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')!.textContent!);
+        label.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre.querySelector('code')!);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+        label.textContent = '已选中，请复制';
+      }
+      timer = window.setTimeout(resetCopy, 2000);
+    };
+    for (const choice of choices) {
+      choice.onclick = () => {
+        resetCopy();
+        const { v, input, output, svg } = choice.dataset;
+        for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+        article.querySelector('[data-value]')!.textContent = v!;
+        article.querySelector('.numbers [data-input]')!.textContent = input!;
+        article.querySelector('.numbers [data-output]')!.textContent = output!;
+        article.querySelector('a')!.href = svg!;
+        const image = article.querySelector<HTMLImageElement>('.display img');
+        if (image) {
+          image.src = svg!;
+          image.alt = article.querySelector('h2')!.textContent + '，' + choice.getAttribute('aria-label');
+        } else {
+          const frame = article.querySelector<HTMLObjectElement>('.display object')!;
+          frame.dataset.src = svg!;
+          frame.data = svg!;
+          frame.setAttribute('aria-label', '波浪点阵，' + choice.getAttribute('aria-label'));
+        }
+        pre.scrollLeft = 0;
+      };
+    }
+  }
+</script>
+
+<style>
+  #vela-lab { margin-bottom: 42px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+  button { padding: 0; border: 0; background: none; font: inherit; }
+  h2 { font-size: 24px; line-height: 36px; }
+  .picker {
+    float: right;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 28px;
+    padding: 4px;
+    background: var(--bg);
+    font-size: 14px;
+  }
+  .picker button { padding: 0 16px; min-height: 34px; border-radius: 20px; }
+  .picker button[aria-pressed=true] { color: white; background: #145764; }
+  article > p { color: var(--text); margin: 12px 0 18px; font-size: 16px; clear: both; }
+  .spread { display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); gap: 18px; }
+  .editor, .result { border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .editor { background: #152531; color: #deebf4; }
+  .bar, .result-bar { display: flex; align-items: center; gap: 14px; padding: 0 22px; min-height: 53px; font-size: 14px; font-weight: 600; }
+  .bar { border-bottom: 1px solid #30434e; }
+  .bar i { display: block; height: 10px; width: 10px; background: #f58276; border-radius: 50%; box-shadow: 17px 0 #efc269, 34px 0 #76c0ac; margin-right: 34px; }
+  .copy { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #b9d1df; min-height: 38px; font-weight: 400; }
+  .copy:hover { color: white; }
+  pre { margin: auto 0; padding: 14px 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #668694 transparent; }
+  pre code { display: block; min-width: max-content; font: 14px/1.7 var(--mono); }
+  .line { display: block; padding-right: 14px; }
+  .line::before { content: attr(data-line); color: #8ca3b1; width: 51px; display: inline-block; padding-right: 16px; text-align: right; font-size: .9em; user-select: none; }
+  .marked { background: #203f46; box-shadow: inset 3px 0 #64dcce; }
+  .marked::before, .line :global(.shape) { color: #77dfcf; }
+  .line :global(.keyword) { color: #d2b2ff; }
+  .line :global(.number) { color: #ffb879; }
+  .line :global(.symbol) { color: #8bd7ff; }
+  .line :global(.string) { color: #adde9c; }
+  .numbers { display: flex; align-items: center; justify-content: center; gap: 24px; background: #101f29; color: #c4d7e1; padding: 14px 12px; border-top: 1px solid #30434e; font-size: 14px; }
+  .numbers strong { color: white; font-size: 24px; margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .numbers div:first-child strong { color: #7de6d4; }
+  .numbers svg { color: #7fa2ac; }
+  .result { border: 1px solid #dce3e2; background: #fff; }
+  .result-bar { color: #115963; }
+  .result-bar span { margin-right: auto; }
+  .result-bar a, .toggle, .note a { color: var(--blue); font-size: 14px; font-weight: 400; }
+  .result-bar a:hover, .toggle:hover, .note a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .display { margin: auto; position: relative; width: min(72%, 298px); aspect-ratio: 1; }
+  .display img, .display object { width: 100%; height: 100%; border-radius: 12px; }
+  .variants { display: flex; justify-content: center; gap: 12px; padding: 14px 0 0; }
+  .variant { width: min(26%,103px); position: relative; aspect-ratio: 1; }
+  .variant img, .variant object { position: absolute; width: 63%; height: 63%; inset: 7% 18.5% auto; border-radius: 5px; pointer-events: none; }
+  .variant button { position: absolute; inset: 0; width: 100%; display: flex; align-items: end; justify-content: center; padding-bottom: 4%; font: 14px/1.5 var(--mono); color: var(--text); border-radius: 10px; border: 1px solid var(--line); }
+  .variant button:hover { border-color: #70aba8; }
+  .variant button[aria-pressed=true] { border-color: #156e69; box-shadow: inset 0 0 0 1px #156e69; color: #095457; font-weight: 600; }
+  .hint { color: var(--text); text-align: center; font-size: 13px; padding: 9px 0 14px; }
+  .note { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; color: #606064; font-size: 14px; }
+  .note a { display: inline-flex; gap: 2px; align-items: center; }
+  @media (max-width: 1160px) {
+    pre code { font-size: 13px; }
+    .line::before { width: 39px; padding-right: 11px; }
+    .numbers { gap: 12px; }
+    .numbers strong { font-size: 21px; }
+  }
+  @media (max-width: 1060px) {
+    .picker { float: none; margin: 0 0 18px; width: fit-content; }
+    .spread { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .result { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding-bottom: 12px; }
+    .result-bar { grid-column: 1/-1; min-height: 46px; }
+    .display { grid-row: 2/4; width: min(86%,255px); }
+    .variants { align-self: end; }
+    .hint { padding: 10px 6px; }
+    .variant button { font-size: 13px; }
+  }
+  @media (max-width: 680px) {
+    #vela-lab { margin-bottom: 32px; padding-bottom: 28px; }
+    .picker { width: 100%; font-size: 13px; gap: 0; }
+    .picker button { padding: 0; flex: 1; }
+    h2 { font-size: 21px; line-height: 1.35; }
+    article > p { font-size: 15px; margin-top: 6px; }
+    .editor, .result { border-radius: 12px; }
+    .bar, .result-bar { min-height: 44px; padding: 0 14px; }
+    .bar i { height: 8px; width: 8px; box-shadow: 13px 0 #efc269, 26px 0 #76c0ac; margin-right: 26px; }
+    pre code { min-width: 0; font-size: 12px; line-height: 1.6; }
+    .line { position: relative; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0 8px 0 46px; text-indent: -15px; }
+    .line::before { position: absolute; left: 0; top: 0; text-indent: 0; }
+    .line::before { width: 31px; padding-right: 9px; }
+    .numbers { padding: 10px 5px; font-size: 12px; line-height: 1.5; }
+    .numbers strong { font-size: 18px; display: block; margin: 0; }
+    .numbers div { text-align: center; }
+    .result { display: flex; padding: 0; }
+    .display { width: min(67%,230px); }
+    .variants { align-self: stretch; }
+    .hint { padding: 8px 0 11px; }
+    .variant button { font-size: 12px; padding-bottom: 2%; }
+    .note { font-size: 13px; }
+  }
+</style>

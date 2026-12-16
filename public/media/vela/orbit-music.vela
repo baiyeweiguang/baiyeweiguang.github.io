@@ -1,0 +1,79 @@
+!vela 0.5;
+import {sine, hz, gain, envelope, mix, pan} from "std:audio";
+!seed 104;
+const score=[60,67,72,76,79,74,67,64,62,69,72,77,76,72,67,64];
+const ring=[[0,0],[.012,.18],[.1,.105],[.38,.04],[.94,0]];
+const gold="#ffd888";
+const rotate=a=>`rotate(${a})`;
+
+svg "0 0 900 480" width=900 height=480 {
+  title {|星轨八音盒|}
+  defs {
+    radialGradient .5 .48 .71 id=night {
+      stop 0 #1d5563; stop .6 #112745; stop 1 #080e23;
+    }
+    radialGradient .34 .25 .72 id=pearl {
+      stop 0 #fff5c9; stop .48 #ffcb78; stop 1 #e88757;
+    }
+    radialGradient .5 .5 .5 id=glow {
+      stop 0 #ffbf70 stop-opacity=.75; stop 1 #f58e60 stop-opacity=0;
+    }
+  }
+  rect 0 0 900 480 fill="url(#night)";
+  for(let i=0;i<310;i++) {
+    circle $(900*Math.random()) $(480*Math.random()) $(.3+Math.random()*1.35)
+      fill=#c2fff7 opacity=$(.16+.74*Math.random());
+  }
+  g transform="translate(450 240)" {
+    for(const k of [-1,1]) {
+      g transform=$(`scale(${k} 1)`) {
+        for(let i=0;i<7;i++){
+          path "M225 0Q290 -96 417 0Q290 96 225 0Z" fill=none stroke=#6ac1bd
+            transform=$(`translate(0 ${(i-3)*.8}) scale(1 ${1-i*.14})`) opacity=.48;
+        }
+        line 223 0 450 0 stroke=$gold opacity=.65;
+        for(const x of [258,321,384]){
+          circle $x 0 7 fill=#142b47 stroke=$gold;
+          path "M-3 0Q0 -4 0 -17Q0 -4 3 0Q0 4 0 17Q0 4 -3 0" fill=$gold
+            transform=$(`translate(${x} 0)`);
+        }
+      }
+    }
+    for(const r of [51,55,100,107,124,141,158,175,194,199,216]){
+      circle 0 0 $r stroke=$gold stroke-opacity=.55 fill=none;
+    }
+    for(let i=0;i<96;i++){
+      line 0 -198 0 $(i%6?-203:-214) transform=$(rotate(i*3.75)) stroke=$gold;
+    }
+    for(let i=0;i<24;i++){
+      ellipse 0 0 23 100 fill=none stroke=#7ed3cd stroke-opacity=.56 transform=$(rotate(i*7.5));
+    }
+    for(const [i,note] of score.entries()) {
+      const f=hz(note), r=108+(note-60)*3.9;
+      const a=i*22.5, at=i*.375, ts=ring.map(([s])=>at+s);
+      const bell=mix(sine(f),gain(sine(f*2.01),.25),gain(sine(f*3.97),.12));
+      !sound $ts $(pan(gain(bell,envelope(ring)),.72*Math.sin(a*Math.PI/180)));
+      g transform=$(rotate(a)){
+        line 0 -195 0 $(-r) stroke=#7ed3cd;
+        circle 0 $(-r) 10 fill=#132642 stroke=#9de1df;
+        !timeline $ts {
+          circle 0 $(-r) 42 opacity=0 fill="url(#glow)" {
+            animate opacity values=$((t,j)=>5.5*ring[j][1]);
+          }
+          circle 0 $(-r) 5 fill="url(#pearl)" {
+            animate r values=$((t,j)=>5+41*ring[j][1]);
+          }
+        }
+      }
+    }
+    g {
+      animateTransform transform rotate from=0 to=360 dur=6s fill=freeze;
+      path "M0 -194L3 -39L0 -32L-3 -39Z" fill=$gold;
+      circle 0 -194 4.5 fill=white;
+    }
+    circle 0 0 41 fill=#12243f stroke=$gold;
+    circle 0 0 30 fill="url(#pearl)";
+    circle 10 -6 25 fill=#12243f;
+    path "M6 0Q12 0 12 -12Q12 0 18 0Q12 0 12 12Q12 0 6 0" fill=$gold;
+  }
+}

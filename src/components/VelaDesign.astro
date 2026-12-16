@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../sitePath';
+import VelaLab from './VelaLab.astro';
 import VelaGallery from './VelaGallery.astro';
 
 const trees = [
@@ -7,6 +8,8 @@ const trees = [
   { depth: 7, lines: 127, buds: 128, tokens: '14,521', svg: 'branches7.svg' },
 ];
 ---
+
+<VelaLab />
 
 <section id="features" aria-labelledby="features-heading">
   <div class="feature-heading">
@@ -93,9 +96,9 @@ const trees = [
       <tr><th scope="col">作品</th><th scope="col">直写 SVG</th><th scope="col">可读版 VELA</th><th scope="col">相对变化</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">海风顺行</th><td>8,353</td><td>6,860</td><td>−17.87%</td></tr>
-      <tr><th scope="row">星轨花盘</th><td>3,821</td><td>903</td><td>−76.37%</td></tr>
-      <tr><th scope="row">Orbit</th><td>6,124</td><td>426</td><td>−93.04%</td></tr>
+      <tr><th scope="row">海风顺行</th><td>8,353</td><td>6,852</td><td>−17.97%</td></tr>
+      <tr><th scope="row">星轨花盘</th><td>3,821</td><td>899</td><td>−76.47%</td></tr>
+      <tr><th scope="row">Orbit</th><td>6,124</td><td>422</td><td>−93.11%</td></tr>
     </tbody>
   </table>
   <p>用 <code>o200k_base</code> 统计完整源码，计入注释、空白和导入语句，排除标准库实现。两种实现的画面和运动细节有差异。例如，直写的 Orbit 用二维关键帧近似遮挡，VELA 则根据三维几何计算遮挡。表中数据仅比较这三组源码的长度。</p>
@@ -104,11 +107,7 @@ const trees = [
 
 <section id="language-design" class="detail-two-col" aria-labelledby="contribution-heading">
   <div class="detail-section-label"><h2 id="contribution-heading">我的贡献</h2></div>
-  <div class="contribution">
-    <p><strong>语法与编译期计算。</strong>我负责 VELA 的语言设计与编译器实现。为了让大模型少写重复字段，又能沿用熟悉的表达式，我根据分词结果选择关键字，为图元设计了位置参数与命名属性混用的规则。比如 <code>circle 20 20 r=8 fill=teal;</code> 用两个数指定圆心，显式标出半径和填色。函数负责计算数据，宏在调用处生成图形节点，两者都在编译期展开。</p>
-    <p><strong>三维场景与 SVG 图层。</strong>SVG 按绘制顺序叠放元素，绕行的轨道却会反复穿过物体前后。我设计了 <code>!space3d</code> 作用域，让编译器先收集场景，再按视角计算可见性。Orbit 中的轨道因此能被正二十面体局部遮住，空间块外的星空和刻度仍按 SVG 原有顺序绘制。</p>
-    <p><strong>跨模块的音画同步。</strong>我用编译期模块把图形、音色与事件数据分开，让 <code>!timeline</code> 和 <code>!sound</code> 共享时间标记。《夜风铃》里，每个音符只记录敲击时刻和风铃编号。调整一次乐谱，铃身摆动、光环扩散和对应音高的敲击声就会一起改变。</p>
-  </div>
+  <p>我主导 VELA 的语言设计，围绕大模型的学习成本、源码 Token 开销和视觉表达能力，确定核心特性，制定语法与语义规范。同时负责项目整体架构与版本规划，统筹关键技术选型，在语言扩展性、SVG 兼容性与编译性能之间做出取舍。</p>
 </section>
 
 <script>
@@ -151,7 +150,7 @@ const trees = [
   }
   h2 { font-size: 22px; text-wrap: balance; }
   p { color: var(--text); font-size: 16px; line-height: 1.85; }
-  .walkthrough p, .contribution p + p { margin-top: 14px; }
+  .walkthrough p { margin-top: 14px; }
   strong { color: var(--ink); }
   code { font-family: var(--mono); font-size: .93em; color: #115963; }
   #project-demo, #results, #language-design { margin-top: 48px; padding-top: 42px; border-top: 1px solid var(--line); }
